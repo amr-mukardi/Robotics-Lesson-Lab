@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Robotics Lesson Lab | Interactive Robotics Lesson — AMR AL-MUKARDI</title>
+<meta name="description" content="A bilingual interactive robotics lesson designed and developed by AMR AL-MUKARDI. Explore robot components, sensors, block programming, experiments and coding challenges.">
+<meta name="author" content="AMR AL-MUKARDI">
+<meta name="theme-color" content="#1f5fbf">
+<style>
+:root{
+  --font:'Segoe UI',system-ui,-apple-system,'Noto Naskh Arabic',sans-serif;
+  --bg:#eef3fa;--bg2:#e4ecf6;--surface:#fff;--s2:#f1f5fa;--pri-soft:rgba(31,95,191,.10);
+  --text:#1a2531;--muted:#4a5b6d;--inv:#fff;
+  --pri:#1f5fbf;--priH:#174a97;--sec:#9a5b00;--secH:#7a4700;
+  --border:#cfdcea;--shadow:0 18px 50px rgba(20,35,55,.18);
+  --ok:#15683d;--okBg:#e3f6ec;--bad:#b3261e;--badBg:#fdeceb;
+  --focus:#b3261e;--creditBg:#1a2531;--creditFg:#dbe6f2;--creditHl:#f5a623;
+  --ba:#f59e0b;--bat:#3d2200;--bs:#3b82f6;--bst:#fff;--bl:#8b5cf6;--blt:#fff;--bc:#ec4899;--bct:#fff;
+  --head-grad:linear-gradient(135deg,#3b82f6 0%,#8b5cf6 50%,#ec4899 100%);
+}
+[data-theme="dark"]{
+  --bg:#0d141c;--bg2:#26374a;--surface:#17212c;--s2:#1e2a37;--pri-soft:rgba(122,178,255,.12);
+  --text:#e8eff7;--muted:#aebdcd;--inv:#06101b;
+  --pri:#7ab2ff;--priH:#9cc5ff;--sec:#ffc266;--secH:#ffd59e;
+  --border:#2c3d4f;--shadow:0 18px 50px rgba(0,0,0,.65);
+  --ok:#63df9a;--okBg:#12301f;--bad:#ff9a90;--badBg:#3a1a18;
+  --focus:#ffd166;--creditBg:#070c12;--creditFg:#c9d6e4;--creditHl:#ffc266;
+  --ba:#fbbf24;--bat:#3d2200;--bs:#60a5fa;--bst:#0a1e3a;--bl:#a78bfa;--blt:#1a0a3a;--bc:#f472b6;--bct:#3a0a20;
+  --head-grad:linear-gradient(135deg,#60a5fa 0%,#a78bfa 50%,#f472b6 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{margin:0;padding:0;height:100%}
+body{font-family:var(--font);background:linear-gradient(135deg,var(--bg),var(--bg2));color:var(--text);min-height:100vh;line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center;transition:background .3s,color .3s}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.app{width:100%;max-width:1100px;display:flex;flex-direction:column;min-height:100vh;background:var(--surface);box-shadow:var(--shadow);position:relative}
+@media(min-width:1160px){.app{border-radius:24px;margin:20px 0;min-height:calc(100vh - 40px);overflow:hidden}}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--s2);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.05rem;cursor:pointer;background:none;border:none;color:inherit;font-family:inherit;padding:4px 8px;border-radius:8px}
+.brand:hover{background:var(--surface)}
+.brand-icon{font-size:1.5rem;display:inline-block;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.top-actions{display:flex;gap:6px;flex-wrap:wrap}
+.icon-btn{font:inherit;font-size:.8rem;font-weight:700;padding:7px 11px;border-radius:999px;border:2px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:5px}
+.icon-btn:hover{border-color:var(--pri);color:var(--pri);transform:translateY(-1px)}
+.icon-btn.active{background:var(--pri);color:var(--inv);border-color:var(--pri)}
+main{flex:1;padding:0;overflow:hidden;position:relative;display:flex;min-height:0}
+.screen{display:none;padding:clamp(16px,4vw,32px);animation:fade .35s ease;width:100%;overflow-y:auto;max-height:calc(100vh - 130px)}
+.screen.active{display:block}
+@media(min-width:1160px){.screen{max-height:calc(100vh - 170px)}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.btn{font:inherit;font-weight:800;padding:11px 22px;border-radius:999px;border:none;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:.95rem;min-height:44px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.16)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-primary{background:var(--pri);color:var(--inv)}
+.btn-primary:hover{background:var(--priH)}
+.btn-accent{background:var(--sec);color:var(--inv)}
+.btn-accent:hover{background:var(--secH)}
+.btn-ghost{background:var(--surface);border:2px solid var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--pri);color:var(--pri)}
+.btn-sm{padding:7px 14px;font-size:.82rem;min-height:36px}
+.btn-lg{padding:14px 28px;font-size:1.05rem;min-height:52px}
+.btn-block{width:100%}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+h1{font-size:clamp(1.4rem,4vw,2rem);text-align:center;margin-bottom:10px}
+h2{font-size:clamp(1.15rem,3.2vw,1.5rem);color:var(--pri);margin-bottom:12px;text-align:center;background:var(--head-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h3{font-size:1.05rem;margin-bottom:6px}
+p{color:var(--muted);font-size:clamp(.92rem,2.2vw,.98rem);margin-bottom:10px}
+.center{text-align:center}
+.small{font-size:.82rem}
+.card{background:var(--s2);border:2px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}
+.card-accent{border-color:var(--pri)}
+.credit{background:var(--creditBg);color:var(--creditFg);text-align:center;padding:12px;font-size:.82rem;font-weight:600}
+.credit span{color:var(--creditHl);font-weight:800}
+.hero{text-align:center;padding:20px 0}
+.hero-svg{margin:10px auto 16px;display:block;max-width:200px}
+.hero-svg svg{display:block;margin:0 auto;filter:drop-shadow(0 12px 22px rgba(99,102,241,.4));animation:heroBounce 2.6s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
+@keyframes heroBounce{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-22px) rotate(1.5deg)}}
+.hero h1{font-size:clamp(1.6rem,5vw,2.4rem);margin-bottom:8px;background:var(--head-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.hero p{max-width:520px;margin:0 auto 16px}
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:20px}
+.quick-card{background:var(--s2);border:2px solid var(--border);border-radius:14px;padding:14px;text-align:center;cursor:pointer;transition:all .2s;font:inherit;color:inherit}
+.quick-card:hover{border-color:var(--pri);transform:translateY(-3px);box-shadow:0 8px 20px rgba(31,95,191,.15)}
+.quick-card .qc-icon{font-size:1.8rem;display:block;margin-bottom:6px}
+.quick-card .qc-label{font-weight:800;font-size:.9rem}
+.quick-card .qc-sub{font-size:.72rem;color:var(--muted)}
+.project-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:640px;margin:24px auto 8px}
+.project-strip>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;background:var(--s2);border:1px solid var(--border);border-radius:12px}
+.project-strip strong{font-size:1.25rem;color:var(--pri);line-height:1.1}
+.project-strip span{font-size:.72rem;color:var(--muted);font-weight:700;text-align:center}
+.project-credit{font-size:.75rem!important;margin:8px auto 0!important;max-width:620px}
+.case-lead{font-size:1rem;line-height:1.75;max-width:850px;margin:0 auto 18px;text-align:center}
+.case-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;margin:14px 0 20px}
+.case-meta>div{padding:12px;background:var(--s2);border:1px solid var(--border);border-radius:12px}
+.case-meta strong{display:block;color:var(--pri);font-size:.77rem;margin-bottom:4px}
+.case-meta span{font-size:.87rem;color:var(--text)}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.case-card{padding:16px;background:var(--s2);border:1px solid var(--border);border-radius:14px}
+.case-card h3{font-size:.94rem;color:var(--pri);margin-bottom:7px}
+.case-card p{font-size:.85rem;line-height:1.65;margin:0}
+.case-card.scope{border-inline-start:4px solid var(--sec)}
+.hardware-notice{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--okBg);color:var(--ok);font-size:.8rem;line-height:1.5;border:1px solid var(--border)}
+.hardware-notice.warning{background:var(--badBg);color:var(--bad)}
+.pb-actions{display:flex;gap:3px;margin-inline-start:auto;flex-shrink:0}
+.pb-actions button{font:inherit;border:1px solid rgba(0,0,0,.15);border-radius:6px;background:rgba(255,255,255,.55);color:#18212b;padding:2px 6px;font-size:.7rem;cursor:pointer;min-width:24px}
+.pb-config{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;margin-inline-start:4px}
+.pb-config select{font:inherit;border:1px solid rgba(0,0,0,.2);border-radius:6px;padding:3px 5px;background:rgba(255,255,255,.75);color:#18212b;max-width:115px}
+.prog-block{flex-wrap:wrap}
+@media(max-width:520px){.project-strip{gap:5px}.project-strip>div{padding:9px 4px}.project-strip span{font-size:.65rem}.pb-config{width:100%;margin-inline-start:0}.pb-actions{margin-inline-start:auto}}
+/* Theory screen styles */
+.theory-cycle{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:14px 0}
+.theory-step{background:var(--s2);border:2px solid var(--border);border-radius:14px;padding:16px 10px;text-align:center;transition:all .2s}
+.theory-step:hover{border-color:var(--pri);transform:translateY(-2px)}
+.theory-step .ts-icon{font-size:2.2rem;margin-bottom:6px}
+.theory-step .ts-name{font-weight:800;color:var(--pri);margin-bottom:4px;font-size:.95rem}
+.theory-step .ts-desc{font-size:.78rem;color:var(--muted);line-height:1.35}
+.theory-parts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.theory-part{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface);border-radius:10px;font-size:.88rem;border:1px solid var(--border)}
+.theory-part .tp-icon{font-size:1.4rem;flex-shrink:0}
+.theory-example{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;padding:10px;background:var(--surface);border-radius:10px;border:2px dashed var(--border)}
+.theory-example .te-block{background:var(--ba);color:var(--bat);font-weight:800;padding:6px 10px;border-radius:6px;font-size:.8rem}
+.theory-arrow{text-align:center;color:var(--muted);font-size:1.2rem;margin:2px 0}
+.world-section{margin-bottom:20px}
+.world-title{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:10px 14px;background:var(--s2);border-radius:12px;border-left:4px solid var(--pri)}
+.world-title .wt-badge{font-size:1.4rem}
+.world-title .wt-name{font-weight:800;font-size:1rem;flex:1}
+.world-title .wt-sub{font-size:.75rem;color:var(--muted)}
+.levels-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.level-tile{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:12px;text-align:center;cursor:pointer;transition:all .2s;font:inherit;color:inherit;position:relative;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.level-tile:hover:not(:disabled){border-color:var(--pri);transform:translateY(-3px);box-shadow:0 8px 20px rgba(31,95,191,.15)}
+.level-tile:disabled{opacity:.45;cursor:not-allowed}
+.level-tile.locked{background:var(--s2)}
+.level-tile .lt-num{font-size:.7rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.level-tile .lt-name{font-weight:800;font-size:.92rem;margin:4px 0}
+.level-tile .lt-stars{font-size:1.1rem;color:var(--sec);letter-spacing:2px}
+.level-tile .lt-stars .off{opacity:.25}
+.level-tile .lt-lock{font-size:1.2rem;color:var(--muted)}
+.play-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.play-header .ph-back{flex-shrink:0}
+.play-header .ph-title{flex:1;min-width:200px}
+.play-header .ph-title .lvl-name{font-weight:800;font-size:1.1rem;background:var(--head-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.play-header .ph-title .lvl-story{font-size:.8rem;color:var(--muted);line-height:1.4}
+.play-header .ph-stars{font-size:1.2rem;color:var(--sec);letter-spacing:2px}
+.play-header .ph-stars .off{opacity:.25}
+.play-body{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:820px){.play-body{grid-template-columns:1fr 1.05fr}}
+.world-view{background:var(--s2);border:2px solid var(--border);border-radius:16px;padding:12px;position:relative;display:flex;flex-direction:column;align-items:center}
+.grid-wrap{position:relative;display:inline-block;margin:0 auto}
+.grid{display:grid;gap:2px;background:var(--border);padding:4px;border-radius:10px;direction:ltr}
+.cell{background:var(--surface);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;position:relative;width:48px;height:48px}
+.cell.wall{background:linear-gradient(135deg,#4a5b6d,#2c3d4f);color:#fff}
+.cell.goal{background:linear-gradient(135deg,#fef3c7,#fde68a)}
+.cell.light{background:linear-gradient(135deg,#fef9c3,#fef08a)}
+.cell.light::after{content:'';position:absolute;inset:0;border-radius:4px;box-shadow:inset 0 0 12px rgba(251,191,36,.5);pointer-events:none}
+[data-theme="dark"] .cell.goal{background:linear-gradient(135deg,#78350f,#92400e)}
+[data-theme="dark"] .cell.light{background:linear-gradient(135deg,#713f12,#854d0e)}
+
+/* حركة ودوران الروبوت بشكل سلس وواضح */
+.robot-float{position:absolute;width:48px;height:48px;transition:transform .35s cubic-bezier(.34,1.56,.64,1);pointer-events:none;z-index:5;display:flex;align-items:center;justify-content:center;top:0;left:0;will-change:transform}
+.robot-rotator{display:flex;align-items:center;justify-content:center;width:100%;height:100%;transition:transform .3s cubic-bezier(.34,1.56,.64,1);transform-origin:center center}
+.robot-float svg{width:44px;height:44px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.robot-float.bump{animation:bump .4s}
+@keyframes bump{0%,100%{transform:translate(var(--tx,0),var(--ty,0))}25%{transform:translate(calc(var(--tx,0) - 6px),calc(var(--ty,0) + 3px))}75%{transform:translate(calc(var(--tx,0) + 6px),calc(var(--ty,0) - 3px))}}
+
+.world-status{text-align:center;margin-top:10px;font-weight:700;font-size:.9rem;min-height:1.4em;color:var(--muted)}
+.world-status.ok{color:var(--ok)}
+.world-status.bad{color:var(--bad)}
+.workspace{display:flex;flex-direction:column;gap:10px}
+.palette-label{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.palette{display:flex;flex-wrap:wrap;gap:6px}
+.pal-block{font:inherit;font-weight:800;font-size:.8rem;padding:8px 12px;border-radius:10px;border:none;cursor:grab;display:inline-flex;align-items:center;gap:5px;transition:all .15s;min-height:38px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.pal-block:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.pal-block:active{transform:scale(.97)}
+.pal-block[data-cat="action"]{background:var(--ba);color:var(--bat)}
+.pal-block[data-cat="sensor"]{background:var(--bs);color:var(--bst)}
+.pal-block[data-cat="logic"]{background:var(--bl);color:var(--blt)}
+.pal-block[data-cat="control"]{background:var(--bc);color:var(--bct)}
+.program-box{background:var(--s2);border:2px dashed var(--border);border-radius:14px;padding:10px;min-height:160px;display:flex;flex-direction:column;gap:4px;transition:border-color .2s}
+.program-box.drag-over{border-color:var(--pri);background:var(--bg)}
+.program-empty{color:var(--muted);text-align:center;font-size:.88rem;padding:30px 10px;font-style:italic}
+.prog-block{font:inherit;font-size:.8rem;font-weight:800;padding:8px 10px;border-radius:8px;display:flex;align-items:center;gap:6px;animation:popIn .2s ease;position:relative;cursor:default}
+@keyframes popIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.prog-block[data-cat="action"]{background:var(--ba);color:var(--bat)}
+.prog-block[data-cat="sensor"]{background:var(--bs);color:var(--bst)}
+.prog-block[data-cat="logic"]{background:var(--bl);color:var(--blt)}
+.prog-block[data-cat="control"]{background:var(--bc);color:var(--bct)}
+.prog-block.active{box-shadow:0 0 0 3px var(--focus);animation:pulseActive .8s ease-in-out infinite alternate}
+@keyframes pulseActive{from{box-shadow:0 0 0 3px var(--focus)}to{box-shadow:0 0 0 6px rgba(179,38,30,.3)}}
+.prog-block .pb-remove{position:absolute;top:-4px;inset-inline-end:-4px;width:20px;height:20px;border-radius:50%;background:var(--bad);color:#fff;border:none;cursor:pointer;font-size:.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.prog-block:hover .pb-remove,.prog-block:focus-within .pb-remove{opacity:1}
+.prog-controls{display:flex;flex-wrap:wrap;gap:8px}
+.prog-controls .btn{flex:1;min-width:90px;padding:9px 12px;font-size:.85rem;min-height:42px}
+.objectives{margin-top:14px;background:var(--s2);border:2px solid var(--border);border-radius:12px;padding:12px}
+.objectives h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.objectives ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px}
+.objectives li{font-size:.85rem;padding-inline-start:20px;position:relative}
+.objectives li::before{content:'▸';position:absolute;inset-inline-start:4px;color:var(--pri);font-weight:800}
+.obj-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.obj-tag{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.about-card{background:var(--s2);border:2px solid var(--border);border-radius:14px;padding:14px}
+.about-card h3{color:var(--pri);font-size:.95rem;margin-bottom:6px}
+.about-card p{font-size:.85rem;margin-bottom:0}
+.glossary{display:grid;gap:8px;margin-top:10px}
+.gloss-item{background:var(--s2);border-radius:10px;padding:10px;font-size:.85rem}
+.gloss-item strong{color:var(--pri);display:block;margin-bottom:2px}
+.builder-area{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.builder-area{grid-template-columns:1.1fr 1fr}}
+.builder-canvas{background:linear-gradient(135deg,var(--s2),var(--bg));border:2px solid var(--border);border-radius:18px;padding:20px;display:flex;align-items:center;justify-content:center;min-height:260px;position:relative}
+.builder-canvas svg{max-width:220px}
+.part-slot{background:var(--s2);border:2px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px}
+.part-slot h4{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.part-options{display:flex;flex-wrap:wrap;gap:6px}
+.part-opt{font:inherit;font-size:.8rem;font-weight:700;padding:8px 12px;border-radius:10px;border:2px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;transition:all .15s;min-height:38px}
+.part-opt:hover{border-color:var(--pri)}
+.part-opt.selected{background:var(--pri);color:var(--inv);border-color:var(--pri)}
+.capability-box{background:var(--s2);border:2px solid var(--border);border-radius:12px;padding:12px;margin-top:10px;font-size:.85rem}
+.capability-box h4{color:var(--pri);margin-bottom:6px;font-size:.85rem}
+.capability-box .cap-ok{color:var(--ok);font-weight:700}
+.capability-box .cap-no{color:var(--bad);font-weight:700}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:var(--s2);border:2px solid var(--border);border-radius:12px;margin-bottom:10px;flex-wrap:wrap}
+.setting-row .sr-label{font-weight:700;font-size:.9rem}
+.setting-row .sr-sub{font-size:.75rem;color:var(--muted);display:block;font-weight:400}
+.setting-row .sr-control{display:flex;gap:6px;flex-wrap:wrap}
+.toggle{display:inline-flex;border:2px solid var(--border);border-radius:999px;overflow:hidden}
+.toggle button{font:inherit;font-size:.8rem;font-weight:700;padding:6px 14px;border:none;background:var(--surface);color:var(--text);cursor:pointer;transition:all .15s}
+.toggle button.active{background:var(--pri);color:var(--inv)}
+.input-text{font:inherit;font-size:.9rem;padding:8px 12px;border:2px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);width:100%;max-width:220px}
+.input-text:focus{outline:none;border-color:var(--pri)}
+.avatar-row{display:flex;gap:6px;flex-wrap:wrap}
+.avatar-opt{width:38px;height:38px;border-radius:50%;border:3px solid var(--border);cursor:pointer;transition:all .15s;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:1.2rem;padding:0;color:#fff;font-weight:900}
+.avatar-opt.active{border-color:var(--pri);transform:scale(1.1)}
+.teacher-lock{max-width:340px;margin:40px auto;text-align:center;background:var(--s2);border:2px solid var(--border);border-radius:18px;padding:24px}
+.teacher-lock input{margin:10px 0}
+.teacher-dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.stat-card{background:var(--s2);border:2px solid var(--border);border-radius:14px;padding:14px;text-align:center}
+.stat-card .sc-val{font-size:1.6rem;font-weight:800;color:var(--pri);line-height:1.1}
+.stat-card .sc-label{font-size:.75rem;color:var(--muted);margin-top:4px;font-weight:600}
+.mastery-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:4px}
+.mastery-cell{aspect-ratio:1;border-radius:6px;background:var(--s2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:var(--muted)}
+.mastery-cell.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.mastery-cell.partial{background:var(--sec);color:#fff;border-color:var(--sec)}
+.report-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:10px}
+.report-table th,.report-table td{padding:6px 8px;text-align:start;border-bottom:1px solid var(--border)}
+.report-table th{background:var(--s2);font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.cert{background:linear-gradient(135deg,#fff,#f8fafc);color:#1a2531;border:8px double #b8932f;border-radius:20px;padding:clamp(20px,5vw,44px);text-align:center;max-width:640px;margin:20px auto;box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.cert h1{font-size:clamp(1.4rem,4vw,2rem);color:#1f5fbf;margin-bottom:6px}
+.cert .cert-sub{font-size:.85rem;color:#4a5b6d;text-transform:uppercase;letter-spacing:.1em;margin-bottom:20px}
+.cert .cert-name{font-size:clamp(1.4rem,4vw,1.9rem);font-weight:800;color:#9a5b00;margin:16px 0;padding:8px 16px;border-bottom:2px dashed #cfdcea;display:inline-block}
+.cert .cert-body{font-size:.95rem;color:#1a2531;line-height:1.6;margin:16px 0}
+.cert .cert-footer{display:flex;justify-content:space-around;margin-top:24px;flex-wrap:wrap;gap:14px;font-size:.8rem}
+.cert .cert-sig{border-top:2px solid #1a2531;padding-top:6px;min-width:140px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--surface);padding:12px 22px;border-radius:999px;font-size:.88rem;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:1000;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.divider{height:1px;background:var(--border);margin:16px 0}
+.badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badge{font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--s2);border:2px solid var(--border);color:var(--muted)}
+.badge.earned{background:var(--sec);color:var(--inv);border-color:var(--sec)}
+body.presentation .app{max-width:1400px;font-size:1.08rem}
+body.presentation .screen{padding:clamp(20px,5vw,48px)}
+body.presentation .cell{width:58px;height:58px}
+body.presentation .robot-float{width:58px;height:58px}
+body.presentation .robot-float svg{width:54px;height:54px}
+body.presentation .btn{font-size:1rem;padding:13px 26px}
+body.presentation .pal-block{font-size:.9rem;padding:10px 14px;min-height:44px}
+
+/* Version 3 — lesson-first interactive activities */
+#settings .legacy-setting{display:none!important}
+.lesson-kicker{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:var(--pri-soft);color:var(--pri);font-size:.78rem;font-weight:800;margin-bottom:10px}
+.lesson-section-title{display:flex;align-items:center;gap:10px;margin:24px 0 12px;font-size:1.15rem}
+.lesson-section-title .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--pri);color:#fff;font-size:.85rem;flex:0 0 auto}
+.cycle-demo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.cycle-card{border:1px solid var(--border);border-radius:16px;padding:16px 12px;text-align:center;background:var(--surface);transition:.2s;opacity:.72}
+.cycle-card.active{opacity:1;border:2px solid var(--pri);background:var(--pri-soft);transform:translateY(-3px);box-shadow:0 8px 22px rgba(70,90,170,.10)}
+.cycle-card .cycle-icon{font-size:2rem;margin-bottom:7px}
+.cycle-card strong{display:block;margin-bottom:4px}
+.cycle-card p{font-size:.85rem;color:var(--muted);margin:0}
+.cycle-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cycle-message{min-height:48px;text-align:center;padding:12px;border-radius:12px;background:var(--s2);color:var(--text);font-size:.92rem;margin-top:10px}
+.parts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.part-explain{padding:15px;border-radius:15px;background:var(--s2);border:1px solid var(--border)}
+.part-explain .big{font-size:1.7rem;display:block;margin-bottom:8px}
+.part-explain strong{display:block;margin-bottom:5px}
+.part-explain p{font-size:.86rem;color:var(--muted);margin:0}
+.interactive-lab{border:1px solid var(--border);border-radius:18px;padding:clamp(14px,3vw,22px);background:linear-gradient(145deg,var(--surface),var(--s2));margin:18px 0}
+.lab-mode-row,.lab-choice-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.lab-mode,.lab-choice{border:1px solid var(--border);border-radius:999px;padding:9px 13px;background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.lab-mode.active,.lab-choice.active{background:var(--pri);border-color:var(--pri);color:#fff}
+.lab-choice:focus-visible,.lab-mode:focus-visible,.quiz-option:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
+.lab-readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:16px}
+.lab-phase{padding:12px;border-radius:13px;background:var(--surface);border:1px solid var(--border);min-height:104px}
+.lab-phase small{display:block;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:7px}
+.lab-phase strong{font-size:.94rem;line-height:1.4;display:block}
+.lab-phase p{font-size:.82rem;color:var(--muted);margin:5px 0 0}
+.lab-feedback{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--pri-soft);color:var(--text);min-height:46px;font-size:.9rem}
+.quiz-list{display:grid;gap:13px;margin-top:14px}
+.quiz-card{border:1px solid var(--border);border-radius:15px;padding:15px;background:var(--surface)}
+.quiz-card h4{margin:0 0 10px;font-size:1rem}
+.quiz-options{display:grid;gap:7px}
+.quiz-option{width:100%;text-align:start;border:1px solid var(--border);border-radius:11px;padding:10px 12px;background:var(--s2);color:var(--text);font:inherit;cursor:pointer}
+.quiz-option.correct{border-color:#16a34a;background:rgba(22,163,74,.11)}
+.quiz-option.incorrect{border-color:#dc5555;background:rgba(220,85,85,.09)}
+.quiz-feedback{display:none;margin-top:9px;font-size:.87rem;padding:9px 11px;border-radius:10px;background:var(--s2)}
+.quiz-feedback.show{display:block}
+.quiz-summary{margin-top:12px;padding:13px;border-radius:13px;background:var(--pri-soft);font-weight:800;text-align:center;display:none}
+.lesson-note{border-inline-start:4px solid var(--sec);padding:12px 14px;background:var(--s2);border-radius:10px;margin:14px 0}
+@media(max-width:640px){.cycle-demo,.parts-grid,.lab-readout{grid-template-columns:1fr}.cycle-card{display:grid;grid-template-columns:44px 1fr;gap:0 9px;text-align:start;align-items:center}.cycle-card .cycle-icon{grid-row:span 2;margin:0}.cycle-card p{font-size:.82rem}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  .hero-svg svg{animation-duration:4s !important}
+  .brand-icon{animation-duration:4s !important}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.credit,.btn,.top-actions,.play-controls,.prog-controls{display:none !important}
+  .screen{display:none !important;max-height:none;overflow:visible;padding:0}
+  body.print-cert #cert.screen{display:block !important}
+  body.print-report #teacher.screen{display:block !important}
+  body.print-report #teacherLock{display:none !important}
+  .app{box-shadow:none;border-radius:0}
+  .cert{border:6px double #b8932f;box-shadow:none;page-break-inside:avoid}
+  .report-table{font-size:.75rem}
+}
+@media(max-width:400px){
+  .cell{width:40px;height:40px;font-size:1rem}
+  .robot-float{width:40px;height:40px}
+  .robot-float svg{width:36px;height:36px}
+  .prog-controls .btn{font-size:.78rem;padding:8px 10px;min-height:38px}
+  .top-actions{gap:4px}
+  .icon-btn{font-size:.72rem;padding:6px 9px}
+}
+</style>
+</head>
+<body data-project-version="3.0">
+<div class="app">
+  <header class="topbar">
+    <button class="brand" id="brandBtn" aria-label="Home">
+      <span class="brand-icon" aria-hidden="true">🤖</span>
+      <span id="brandName">Robotics Academy</span>
+    </button>
+    <div class="top-actions">
+      <button class="icon-btn" id="listenBtn" title="Read aloud">🔈 <span id="listenTxt">Listen</span></button>
+      <button class="icon-btn" id="soundBtn" title="Sound">🔊</button>
+      <button class="icon-btn" id="themeBtn" title="Theme">🌙</button>
+      <button class="icon-btn" id="langBtn" title="Language">🌐 <span>العربية</span></button>
+      <button class="icon-btn" id="settingsBtn" title="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div id="mascotHero" class="hero-svg"></div>
+        <h1 id="homeTitle">Robotics Academy</h1>
+        <p id="homeSub">Help Bolt explore the world of robotics. Discover how robots sense, decide and act — then write code, test ideas and solve challenges.</p>
+        <div class="actions">
+          <button class="btn btn-primary btn-lg" id="startBtn">🚀 Start Mission</button>
+          <button class="btn btn-ghost btn-lg" id="aboutBtn">📖 About Lesson</button>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-card" id="lessonCardBtn"><span class="qc-icon">📖</span><span class="qc-label">Explore the lesson</span><span class="qc-sub">Discover the key ideas</span></button>
+          <button class="quick-card" id="builderBtn"><span class="qc-icon">🔧</span><span class="qc-label">Build your robot</span><span class="qc-sub">Explore its components</span></button>
+          <button class="quick-card" id="missionsBtn"><span class="qc-icon">🎮</span><span class="qc-label">Practice challenges</span><span class="qc-sub">Code, test and debug</span></button>
+          <button class="quick-card" id="sandboxBtn"><span class="qc-icon">🧪</span><span class="qc-label">Free experiment</span><span class="qc-sub">Try your own program</span></button>
+        </div>
+        <div class="project-strip" aria-label="Project highlights">
+          <div><strong>12</strong><span data-i18n="stripMissions">Missions</span></div>
+          <div><strong>02</strong><span data-i18n="stripLanguages">Languages</span></div>
+          <div><strong>01</strong><span data-i18n="stripSimulation">Robot simulation lab</span></div>
+        </div>
+        <p class="project-credit" id="projectCredit">An interactive STEM learning prototype · Designed &amp; developed by AMR AL-MUKARDI</p>
+      </div>
+    </section>
+
+    <!-- ============ THEORY ============ -->
+    <section id="theory" class="screen">
+      <div class="hero" style="padding:0 0 16px">
+        <div id="theoryMascot" class="hero-svg" style="max-width:130px"></div>
+        <h1 id="theoryTitle">Lesson Overview</h1>
+        <p id="theorySubtitle" style="margin:0 auto">Before we start programming, let's understand what a robot is and how it works.</p>
+      </div>
+      <div id="theoryBody"></div>
+      <div class="actions">
+        <button class="btn btn-ghost" data-go="home" id="theoryBackBtn">← Home</button>
+        <button class="btn btn-primary btn-lg" data-go="worlds" id="theoryStartBtn">Start Practicing →</button>
+      </div>
+    </section>
+
+    <section id="about" class="screen">
+      <h2 id="aboutTitle">📖 About This Experience</h2>
+      <div id="aboutBody"></div>
+      <div class="divider"></div>
+      <h3 id="keyConcepts" style="text-align:center">Key Concepts</h3>
+      <div class="glossary" id="glossaryBox"></div>
+      <div class="actions">
+        <button class="btn btn-ghost" data-go="home">← Back</button>
+        <button class="btn btn-primary" data-go="theory">Lesson Overview →</button>
+      </div>
+    </section>
+
+    <section id="builder" class="screen">
+      <h2 id="builderTitle">🔧 Robot Builder</h2>
+      <p class="center" id="builderSub">Assemble your robot.</p>
+      <div class="builder-area">
+        <div class="builder-canvas"><div id="builderSvg"></div></div>
+        <div>
+          <div class="part-slot"><h4 id="slotSensor">📡 Sensors</h4><div class="part-options" id="sensorOpts"></div></div>
+          <div class="part-slot"><h4 id="slotController">🧠 Controller</h4><div class="part-options" id="controllerOpts"></div></div>
+          <div class="part-slot"><h4 id="slotActuator">🏃 Actuators</h4><div class="part-options" id="actuatorOpts"></div></div>
+          <div class="capability-box" id="capabilityBox"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" data-go="home">← Back</button>
+        <button class="btn btn-primary" data-go="worlds">Go to Missions →</button>
+      </div>
+    </section>
+
+    <section id="worlds" class="screen">
+      <h2 id="worldsTitle">🗺 Mission Map</h2>
+      <p class="center small" id="worldsSub">Complete each level to unlock the next.</p>
+      <div id="worldsBox"></div>
+      <div class="actions">
+        <button class="btn btn-ghost" data-go="theory">← Lesson Overview</button>
+        <button class="btn btn-ghost" data-go="home">← Home</button>
+      </div>
+    </section>
+
+    <section id="play" class="screen">
+      <div class="play-header">
+        <button class="btn btn-ghost btn-sm ph-back" id="playBackBtn">← Map</button>
+        <div class="ph-title">
+          <div class="lvl-name" id="playName">Level 1</div>
+          <div class="lvl-story" id="playStory"></div>
+        </div>
+        <div class="ph-stars" id="playStars">☆☆☆</div>
+      </div>
+      <div class="play-body">
+        <div class="world-view">
+          <div class="grid-wrap" id="gridWrap">
+            <div class="grid" id="playGrid"></div>
+            <div class="robot-float" id="robotFloat"></div>
+          </div>
+          <div class="world-status" id="worldStatus" aria-live="polite"></div>
+        </div>
+        <div class="workspace">
+          <div>
+            <div class="palette-label" id="paletteLabel">Blocks</div>
+            <div class="palette" id="palette"></div>
+            <div class="hardware-notice" id="hardwareNotice" role="status" aria-live="polite" hidden></div>
+          </div>
+          <div>
+            <div class="palette-label" id="progLabel">Your Program</div>
+            <div class="program-box" id="programBox"></div>
+          </div>
+          <div class="prog-controls">
+            <button class="btn btn-accent" id="runBtn">▶ Run</button>
+            <button class="btn btn-ghost" id="stepBtn">⏭ Step</button>
+            <button class="btn btn-ghost" id="clearBtn">🗑 Clear</button>
+            <button class="btn btn-ghost" id="hintBtn">💡 Hint</button>
+          </div>
+        </div>
+      </div>
+      <div class="objectives" id="objectivesBox">
+        <h4 id="objHeading">Learning Objectives</h4>
+        <ul id="objList"></ul>
+        <div class="obj-tags" id="objTags"></div>
+      </div>
+    </section>
+
+    <section id="sandbox" class="screen">
+      <h2 id="sandboxTitle">🧪 Free Experiment</h2>
+      <p class="center" id="sandboxSub">Free play!</p>
+      <div class="play-body">
+        <div class="world-view">
+          <div class="grid-wrap">
+            <div class="grid" id="sandboxGrid"></div>
+            <div class="robot-float" id="sandboxRobot"></div>
+          </div>
+          <div class="world-status" id="sandboxStatus" aria-live="polite"></div>
+        </div>
+        <div class="workspace">
+          <div>
+            <div class="palette-label" id="sandboxPalLabel">Blocks</div>
+            <div class="palette" id="sandboxPalette"></div>
+          </div>
+          <div>
+            <div class="palette-label" id="sandboxProgLabel">Program</div>
+            <div class="program-box" id="sandboxProgram"></div>
+          </div>
+          <div class="prog-controls">
+            <button class="btn btn-accent" id="sandboxRun">▶ Run</button>
+            <button class="btn btn-ghost" id="sandboxClear">🗑 Clear</button>
+          </div>
+        </div>
+      </div>
+      <div class="actions"><button class="btn btn-ghost" data-go="home">← Home</button></div>
+    </section>
+
+    <section id="settings" class="screen">
+      <h2 id="settingsTitle">⚙️ Settings</h2>
+      <div class="setting-row legacy-setting">
+        <div><div class="sr-label" id="setNameLabel">Nickname</div><span class="sr-sub" id="setNameSub">Stored locally only</span></div>
+        <input class="input-text" id="nicknameInput" maxlength="20" placeholder="Your nickname">
+      </div>
+      <div class="setting-row">
+        <div><div class="sr-label" id="setAvatarLabel">Avatar</div><span class="sr-sub" id="setAvatarSub">Pick a color</span></div>
+        <div class="avatar-row" id="avatarRow"></div>
+      </div>
+      <div class="setting-row legacy-setting">
+        <div><div class="sr-label" id="setDiffLabel">Difficulty</div><span class="sr-sub" id="setDiffSub">Affects XP</span></div>
+        <div class="toggle" id="diffToggle">
+          <button data-diff="easy">Easy</button>
+          <button data-diff="standard" class="active">Standard</button>
+          <button data-diff="challenge">Challenge</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div><div class="sr-label" id="setPresLabel">Presentation Mode</div><span class="sr-sub" id="setPresSub">Larger UI</span></div>
+        <div class="toggle" id="presToggle">
+          <button data-pres="off" class="active">Off</button>
+          <button data-pres="on">On</button>
+        </div>
+      </div>
+      <div class="setting-row legacy-setting">
+        <div><div class="sr-label" id="setXP">Experience Points</div><span class="sr-sub" id="setXPsub"></span></div>
+        <div style="font-weight:800;color:var(--pri);font-size:1.2rem" id="xpVal">0</div>
+      </div>
+      <div class="setting-row legacy-setting">
+        <div><div class="sr-label" id="setBadgesLabel">Badges</div></div>
+        <div class="badge-row" id="badgeRow"></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" data-go="home">← Back</button>
+        <button class="btn btn-ghost" id="resetProgressBtn">🔄 Reset Progress</button>
+      </div>
+    </section>
+
+    <section id="teacher" class="screen">
+      <h2 id="teacherTitle">🎓 Teacher Dashboard</h2>
+      <div id="teacherLock">
+        <div class="teacher-lock">
+          <div style="font-size:2rem;margin-bottom:8px">🔐</div>
+          <h3 id="pinTitle">Enter Teacher PIN</h3>
+          <p class="small" id="pinHint">Demo PIN: 4826 · Local prototype only</p>
+          <input type="password" class="input-text" id="pinInput" maxlength="8" placeholder="PIN" style="max-width:160px;text-align:center;font-size:1.2rem;letter-spacing:.3em">
+          <div style="margin-top:10px">
+            <button class="btn btn-primary" id="pinSubmit">Unlock</button>
+            <button class="btn btn-ghost" id="teacherCancel" data-go="home">Cancel</button>
+          </div>
+          <div id="pinError" class="small" style="color:var(--bad);margin-top:8px;min-height:1em"></div>
+        </div>
+      </div>
+      <div id="teacherDash" style="display:none">
+        <p class="center small" id="teacherLocalNote">Local demonstration only · data belongs to this browser · no class roster or cloud synchronization.</p>
+        <div class="teacher-dash" id="teacherStats"></div>
+        <div class="card">
+          <h3 id="masteryTitle">Concept Mastery Map</h3>
+          <div class="mastery-map" id="masteryMap"></div>
+        </div>
+        <div class="card">
+          <h3 id="detailedTitle">Detailed Progress</h3>
+          <div style="overflow-x:auto"><table class="report-table" id="reportTable"></table></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="exportCsv">📥 Export CSV</button>
+          <button class="btn btn-ghost" id="printReport">🖨 Print</button>
+          <button class="btn btn-ghost" data-go="home">← Home</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="cert" class="screen">
+      <div class="cert" id="certEl">
+        <h1 id="certHeading">Certificate of Achievement</h1>
+        <div class="cert-sub" id="certSub">Robotics Academy</div>
+        <div id="certIntro" style="font-size:.9rem">This certificate is proudly presented to</div>
+        <div class="cert-name" id="certName">Student</div>
+        <div class="cert-body" id="certBody"></div>
+        <div style="font-size:1.5rem;color:var(--sec);letter-spacing:4px" id="certStars">★★★</div>
+        <div class="cert-footer">
+          <div class="cert-sig" id="certTeacher">Teacher</div>
+          <div class="cert-sig" id="certDate">Date</div>
+          <div class="cert-sig" id="certAuthor">AMR AL-MUKARDI</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="printCert">🖨 Print Certificate</button>
+        <button class="btn btn-ghost" data-go="home">← Back</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="credit" id="creditFooter">Designed &amp; Developed by <span>AMR AL-MUKARDI</span></footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+const I18N = {
+  en: {
+    brand:'Robotics Lesson Lab',
+    listen:'Listen', sound:'Sound', theme:'Theme', lang:'العربية', settings:'Settings',
+    homeTitle:'Robotics: Sense, Think & Act',
+    homeSub:'Help Bolt explore the world of robotics. Discover how robots sense, decide and act — then write code, test ideas and solve challenges.',
+    startMission:'🚀 Explore the Lesson', aboutLesson:'🎯 Learning Goals & Key Terms',
+    quickLesson:'Learning goals & key terms', quickLessonSub:'Know what you will learn', quickBuilder:'Build your robot', quickBuilderSub:'Explore its components',
+    quickMissions:'Practice challenges', quickMissionsSub:'Code, test and debug', quickSandbox:'Free experiment', quickSandboxSub:'Try your own program',
+    
+    theoryTitle:'Lesson: How Robots Work',
+    theorySubtitle:"Explore the robot’s parts, experiment with sensors and learn how a program guides its actions.",
+    theoryWhatIsTitle:'What is a robot?',
+    theoryWhatIsText:'A <strong>robot</strong> is a machine that can <strong>sense</strong> the world around it, <strong>think</strong> about what it senses, and <strong>act</strong> by moving or doing something.',
+    theoryStaTitle:'🔄 The Robot Loop',
+    theoryStaHint:'Every robot does these three things, over and over:',
+    senseTitle:'Sense', senseText:'Collect information',
+    thinkTitle:'Think', thinkText:'Decide what to do',
+    actTitle:'Act', actText:'Move or react',
+    theoryPartsTitle:'Three key parts',
+    theorySensorsName:'Sensors',
+    theorySensorsDesc:'Like eyes and ears — collect information from the world.',
+    theoryControllerName:'Controller',
+    theoryControllerDesc:'The brain — decides what to do next.',
+    theoryActuatorsName:'Actuators',
+    theoryActuatorsDesc:'Like muscles — move the robot.',
+    theoryProgramTitle:'What is a program?',
+    theoryProgramText:'A <strong>program</strong> is a list of instructions the robot follows, step by step.',
+    theoryExampleNote:'The robot reads these instructions one by one — like a recipe!',
+    startPracticing:'Start Practicing →', backHome:'← Home',
+    sandboxEnd:'Robot ended at Row {r}, Column {c}',
+    aboutTitle:'🎯 What you will learn', keyConcepts:'Key Terms', stripMissions:'Coding challenges', stripLanguages:'Languages', stripSimulation:'Robot & sensor simulation', projectCredit:'An interactive STEM lesson · Designed & developed by AMR AL-MUKARDI',
+    pedagogTitle:'🎯 Pedagogy', pedagogText:'Inquiry-based, learn-by-doing.',
+    ageTitle:'👶 Age Range', ageText:'Primary grades 2–5 (ages ~7–11).',
+    durationTitle:'⏱ Duration', durationText:'~40 minute lesson.',
+    standardsTitle:'🧭 Design Focus', standardsText:'Computational thinking, robotics concepts and learning by doing.',
+    keyConcepts:'Key Concepts',
+    builderTitle:'🔧 Robot Builder', builderSub:'Choose the hardware. Sensor missions check what your robot is equipped with.',
+    sensorLabel:'📡 Sensors', controllerLabel:'🧠 Controller', actuatorLabel:'🏃 Actuators',
+    worldsTitle:'🎮 Practice Challenges', worldsSub:'Use what you learned. Test an idea, run your code and improve it.',
+    world1:'World 1 · First Steps', world1Sub:'Learn movement & turns',
+    world2:'World 2 · Sensor Experiments', world2Sub:'Explore touch, distance, and light',
+    world3:'World 3 · Loops & Debugging', world3Sub:'Repeat instructions and fix errors',
+    blockPalette:'Blocks (tap to add)', programLabel:'Your Program', programEmpty:'Tap blocks above to start your program.',
+    run:'▶ Run', step:'⏭ Step', clear:'🗑 Clear', hint:'💡 Hint',
+    backToMap:'← Map',
+    learningObjectives:'Learning Objectives',
+    sandboxTitle:'🧪 Free Experiment', sandboxSub:'Try your own block program. Predict first, then run it and observe what happens.',
+    settingsTitle:'⚙️ Settings',
+    nickname:'Nickname', nicknameSub:'Stored locally only',
+    avatar:'Avatar', avatarSub:'Pick a color',
+    difficulty:'Difficulty', difficultySub:'Optional practice setting', diffEasy:'Easy', diffStandard:'Standard', diffChallenge:'Challenge', stateOff:'Off', stateOn:'On', nicknamePlaceholder:'Your nickname',
+    presentation:'Presentation Mode', presentationSub:'Larger UI',
+    xpLabel:'Experience Points', badgesLabel:'Badges',
+    resetProgress:'🔄 Reset Progress',
+    teacherTitle:'🎓 Teacher Dashboard', pinTitle:'Open Local Demo Report', pinHint:'Demo PIN: 4826 · Local prototype only',
+    unlock:'Unlock',
+    certBodyText:'In recognition of successfully completing all robotics missions.',
+    student:'Student',
+    resetConfirm:'Reset all progress? This cannot be undone.',
+    wrong:'Not quite — try again.', levelComplete:'Level Complete!',
+    starsEarned:'You earned {n} star(s)!',
+    needBuild:'Build a program first — tap a block to add.',
+    noMoreHints:'No more hints.',
+    predictTitle:'Predict!', predictSub:'Where will the robot end up?',
+    predictRight:'Correct prediction! +5 bonus XP', predictWrong:'Not this time — watch!',
+    predictSkip:'Skip prediction',
+    tagsCSTA:'Computational Thinking', tagsISTE:'Robotics Concepts',
+    blockForward:'Forward', blockTurnL:'Turn Left', blockTurnR:'Turn Right', blockBeep:'Beep',
+    blockIfTouch:'If Touch', blockIfLight:'If Light Bright', blockIfDist:'If Distance < 2',
+    blockRepeat:'Repeat 3×', blockRepeatBase:'Repeat',
+    wrongPin:'Incorrect PIN.',
+    statLevels:'Levels Done', statStars:'Stars', statXP:'Total XP', statHints:'Hints Used',
+    masteryTitle:'Mission Mastery Map', detailedTitle:'Detailed Progress', reportLevel:'Level', reportName:'Mission', reportStatus:'Status', reportStars:'Stars', reportDone:'Complete', reportPending:'Not started', reportTotalXP:'Total XP',
+    certHeading:'Certificate of Achievement', certSub:'Robotics Lesson Lab', certIntro:'This certificate is proudly presented to', certTeacher:'Learning Experience Designer', certAuthor:'Designed & Developed by AMR AL-MUKARDI', certPrint:'🖨 Print Certificate', pinPlaceholder:'Demo PIN', cancel:'Cancel',
+    speakNoSupport:'Speech is not available in this browser.',
+    labTitle:'🧪 Sensor Experiment Bench', labIntro:'Choose a sensor, change what it detects, then run the test. Watch how a reading changes the robot’s decision.',
+    labTouch:'Touch sensor', labDistance:'Distance sensor', labLight:'Light sensor', labBlocked:'Obstacle touching the sensor', labClear:'No contact',
+    labDistance0:'Wall immediately ahead', labDistance1:'1 clear cell before wall', labDistance2:'2 clear cells before wall', labDistance3:'3 clear cells before wall',
+    labBright:'Bright tile', labDim:'Dark tile', labRun:'▶ Run the experiment', labReading:'SENSE · Sensor reading', labDecision:'THINK · Program decision', labAction:'ACT · Robot response',
+    labReady:'Choose a condition and run the experiment to see the Sense → Think → Act cycle.',
+    labTouchBlocked:'Contact detected. The touch condition is TRUE.', labTouchClear:'No contact detected. The touch condition is FALSE.',
+    labDistNear:'There are {n} clear cell(s) before the wall. Distance < 2 is TRUE.', labDistFar:'There are {n} clear cell(s) before the wall. Distance < 2 is FALSE.',
+    labLightBright:'Bright light detected. The light condition is TRUE.', labLightDim:'No bright light detected. The light condition is FALSE.',
+    labTouchAction:'The program can stop or turn to avoid pushing into the obstacle.', labTouchMove:'The path is clear, so the robot can move forward.',
+    labNearAction:'The robot should stop or turn because the obstacle is close.', labFarAction:'The robot can move forward while the distance is safe.',
+    labBrightAction:'The robot can follow the bright tile or continue along the lit path.', labDimAction:'The robot waits or searches for a brighter path.',
+    quizTitle:'🧠 Quick concept check', quizIntro:'Choose an answer for each question. Read the feedback to check your understanding.',
+    quizQ1:'Which robot part collects information from the environment?', quizQ1A:'The sensor', quizQ1B:'The controller', quizQ1C:'The actuator', quizQ1Why:'Sensors detect things such as touch, distance and light. They provide information to the controller.',
+    quizQ2:'What does the controller do?', quizQ2A:'It collects light', quizQ2B:'It follows the program and makes decisions', quizQ2C:'It moves the wheels directly', quizQ2Why:'The controller processes sensor input and follows the program’s instructions to decide what happens next.',
+    quizQ3:'What is a program?', quizQ3A:'A list of instructions', quizQ3B:'A robot wheel', quizQ3C:'A type of sensor', quizQ3Why:'A program is an ordered set of instructions that tells the robot what to do, step by step.',
+    quizCorrect:'Correct! Great thinking.', quizIncorrect:'Not quite. Read the explanation and try the next question.', quizScore:'You answered {n} out of 3 correctly.',
+    cycleNext:'Next step →', cycleReplay:'↻ Replay cycle', cycleMessageSense:'First, the sensor collects information about the environment.', cycleMessageThink:'Next, the controller checks the program and decides what to do.', cycleMessageAct:'Finally, the actuator carries out the action. Then the cycle can begin again.',
+    glossary:[['Robot','A machine that senses, thinks, and acts.'],['Sensor','Collects information from the environment.'],['Controller','The "brain" that processes data and decides.'],['Actuator','Moves the robot (motors, wheels).'],['Algorithm','A step-by-step list of instructions.'],['Program','Instructions written for a computer.'],['Loop','Repeating a set of instructions.']],
+    toastNewBadge:'🏅 New badge earned: {b}',
+    aboutLead:'By the end of this lesson, you will be able to explain the main parts of a robot, describe how it senses and responds, and create a simple program to guide it.',
+    aboutRoleTitle:'You will discover', aboutRole:'What sensors, controllers and actuators do, and how they work together.',
+    aboutFlowTitle:'You will practise', aboutFlow:'Reading a robot grid, sequencing commands, using a sensor condition, repeating instructions, predicting outcomes and debugging.',
+    aboutModulesTitle:'How the lesson works', aboutModules:'Explore a short explanation, try a sensor experiment, answer quick questions, then practise through coding challenges and a free-play activity.',
+    aboutTechTitle:'A learning tip', aboutTech:'Do not rush to press Run. First predict what the robot will do, then test your idea and explain why the result happened.',
+    aboutScopeTitle:'Try, test and learn', aboutScope:'When something does not work, that is useful information. Look at the result, find the instruction that caused it, change one thing and try again.',
+    aboutOutcomesTitle:'Remember', aboutOutcomes:'A robot does not decide by magic. Its sensors provide information, its controller follows the program, and its actuators carry out the action.',
+    roleLabel:'Lesson', audienceLabel:'Learners', durationLabel:'Suggested time', approachLabel:'Approach',
+    roleValue:'Introduction to robotics', audienceValue:'Primary learners · approximately ages 7–11', durationValue:'Approximately 35–40 minutes', approachValue:'Explore · predict · practise · reflect',
+    childAction:'Then do', repeatCount:'Repeat count', moveUp:'Move up', moveDown:'Move down', removeBlock:'Remove block',
+    equipSensor:'This mission needs the matching sensor. Open Robot Builder and equip it first.',
+    sensorNotice:'Required hardware: {sensor} sensor. Your robot currently has: {current}.',
+    sensorReading:'Sensor check — {sensor}: {reading}. Condition {result}.',
+    missingConcept:'You reached the goal, but this mission also requires the {concept} block. Add it and run the program again.',
+    noHardware:'Your robot needs a controller and a movement actuator before it can run a mission.',
+    certLocked:'Complete all 12 missions to unlock the completion certificate.',
+    certPartial:'Progress so far: {done}/12 missions. This is a progress preview, not a completion award.',
+    certComplete:'All 12 missions completed. This certificate records completion of the Robotics Academy learning prototype.',
+    teacherLocalNote:'Local demonstration only · data belongs to this browser · no class roster or cloud synchronization.',
+    sensorLightName:'Light', sensorDistanceName:'Distance', sensorTouchName:'Touch', sensorOn:'ON', sensorOff:'OFF', conditionTrue:'TRUE', conditionFalse:'FALSE', cellUnit:'cell', cellsUnit:'cells',
+    blockChildForward:'Forward', blockChildTurnL:'Turn left', blockChildTurnR:'Turn right', blockChildBeep:'Beep',
+    badgeFirstSteps:'First Steps', badgeSensor:'Sensor Explorer', badgeLoop:'Loop Master', badgeDebug:'Debugger', badgeWorld:'World Champion', badgePerfect:'Three-Star Master',
+    presOn:'Presentation mode ON', presOff:'Presentation mode OFF',
+    credit:'Designed & Developed by <span>AMR AL-MUKARDI</span>'
+  },
+  ar: {
+    brand:'مختبر درس الروبوتات',
+    listen:'استماع', sound:'الصوت', theme:'المظهر', lang:'English', settings:'الإعدادات',
+    homeTitle:'الروبوتات: استشعار وتفكير وتصرّف',
+    homeSub:'رافق الروبوت بولت لاكتشاف عالم الروبوتات. تعرّف كيف يستشعر الروبوت ويفكر ويتصرف، ثم اكتب التعليمات واختبر أفكارك وحل التحديات.',
+    startMission:'🚀 استكشف الدرس', aboutLesson:'🎯 أهداف الدرس والمصطلحات',
+    quickLesson:'أهداف الدرس ومصطلحاته', quickLessonSub:'تعرّف ما الذي ستتعلمه', quickBuilder:'ابنِ روبوتك', quickBuilderSub:'تعرّف على مكوّناته',
+    quickMissions:'تحديات تطبيقية', quickMissionsSub:'برمج واختبر وصحّح', quickSandbox:'تجربة حرة', quickSandboxSub:'جرّب برنامجك الخاص',
+    
+    theoryTitle:'الدرس: كيف تعمل الروبوتات؟',
+    theorySubtitle:'اكتشف مكوّنات الروبوت، وجرّب مستشعراته، وتعلّم كيف يوجّه البرنامج حركته.',
+    theoryWhatIsTitle:'ما هو الروبوت؟',
+    theoryWhatIsText:'<strong>الروبوت</strong> آلة تستطيع <strong>استشعار</strong> العالم من حولها، ثم <strong>التفكير</strong> في ما تشعر به، ثم <strong>التصرف</strong> بالحركة أو بفعل شيء ما.',
+    theoryStaTitle:'🔄 حلقة الروبوت',
+    theoryStaHint:'كل روبوت يقوم بهذه الأمور الثلاثة مرارًا وتكرارًا:',
+    senseTitle:'استشعار', senseText:'جمع المعلومات',
+    thinkTitle:'تفكير', thinkText:'تحديد ما يجب فعله',
+    actTitle:'تصرف', actText:'الحركة أو رد الفعل',
+    theoryPartsTitle:'ثلاثة أجزاء أساسية',
+    theorySensorsName:'المستشعرات',
+    theorySensorsDesc:'كالعيون والآذان — تجمع المعلومات من العالم.',
+    theoryControllerName:'المتحكم',
+    theoryControllerDesc:'العقل — يقرر ماذا يفعل تاليًا.',
+    theoryActuatorsName:'المشغّلات',
+    theoryActuatorsDesc:'كالعضلات — تحرّك الروبوت.',
+    theoryProgramTitle:'ما هو البرنامج؟',
+    theoryProgramText:'<strong>البرنامج</strong> قائمة تعليمات يتبعها الروبوت خطوة بخطوة.',
+    theoryExampleNote:'الروبوت يقرأ هذه التعليمات واحدة تلو الأخرى — كالوصفة!',
+    startPracticing:'ابدأ التطبيق ←', backHome:'الرئيسية →',
+    sandboxEnd:'انتهى الروبوت عند الصف {r}، العمود {c}',
+    aboutTitle:'🎯 ماذا ستتعلم؟', keyConcepts:'المصطلحات الأساسية', stripMissions:'تحديات برمجية', stripLanguages:'لغتان', stripSimulation:'محاكاة الروبوت والمستشعرات', projectCredit:'درس تفاعلي في STEM · تصميم وتطوير عمرو المكردي',
+    pedagogTitle:'🎯 المنهجية', pedagogText:'قائمة على الاستقصاء والتعلّم بالممارسة.',
+    ageTitle:'👶 الفئة العمرية', ageText:'الصفوف الابتدائية ٢–٥ (٧–١١ سنة).',
+    durationTitle:'⏱ المدة', durationText:'درس من ٤٠ دقيقة.',
+    standardsTitle:'🧭 مرتكزات التصميم', standardsText:'التفكير الحاسوبي ومفاهيم الروبوتات والتعلّم بالممارسة.',
+    keyConcepts:'المفاهيم الأساسية',
+    builderTitle:'🔧 بناء الروبوت', builderSub:'اختر مكوّنات الروبوت؛ مهام المستشعرات تتحقق من القطعة التي ثبّتها.',
+    sensorLabel:'📡 المستشعرات', controllerLabel:'🧠 المتحكم', actuatorLabel:'🏃 المشغّلات',
+    worldsTitle:'🎮 تحديات تطبيقية', worldsSub:'استخدم ما تعلمته. اختبر فكرتك وشغّل برنامجك وحسّنه.',
+    world1:'العالم ١ · خطوات أولى', world1Sub:'تعلّم الحركة والاستدارة',
+    world2:'العالم ٢ · تجارب المستشعرات', world2Sub:'استكشف اللمس والمسافة والضوء',
+    world3:'العالم ٣ · التكرار وتصحيح الأخطاء', world3Sub:'كرّر التعليمات واكتشف الأخطاء',
+    blockPalette:'الكتل (اضغط للإضافة)', programLabel:'برنامجك', programEmpty:'اضغط على الكتل أعلاه لبدء برنامجك.',
+    run:'▶ تشغيل', step:'⏭ خطوة', clear:'🗑 مسح', hint:'💡 تلميح',
+    backToMap:'→ الخريطة',
+    learningObjectives:'أهداف التعلم',
+    sandboxTitle:'🧪 تجربة حرة', sandboxSub:'اكتب برنامجك بالكتل. توقّع النتيجة أولًا، ثم شغّله ولاحظ ما يحدث.',
+    settingsTitle:'⚙️ الإعدادات',
+    nickname:'الاسم المستعار', nicknameSub:'يُحفظ محليًا فقط',
+    avatar:'الصورة الرمزية', avatarSub:'اختر لونًا',
+    difficulty:'الصعوبة', difficultySub:'إعداد اختياري للتطبيق', diffEasy:'سهل', diffStandard:'اعتيادي', diffChallenge:'تحدٍّ', stateOff:'إيقاف', stateOn:'تشغيل', nicknamePlaceholder:'اكتب اسمك',
+    presentation:'وضع العرض', presentationSub:'واجهة أكبر',
+    xpLabel:'نقاط الخبرة', badgesLabel:'الشارات',
+    resetProgress:'🔄 إعادة تعيين التقدم',
+    teacherTitle:'🎓 لوحة المعلم', pinTitle:'افتح تقرير العرض التجريبي', pinHint:'رمز العرض: 4826 · نموذج محلي فقط',
+    unlock:'فتح',
+    certBodyText:'تقديرًا لإكمال جميع مهام الروبوتات بنجاح.',
+    student:'الطالب',
+    resetConfirm:'إعادة تعيين كل التقدم؟ لا يمكن التراجع.',
+    wrong:'ليس صحيحًا تمامًا — حاول مرة أخرى.', levelComplete:'أكملت المستوى!',
+    starsEarned:'حصلت على {n} نجمة!',
+    needBuild:'ابنِ برنامجًا أولاً — اضغط على كتلة لإضافتها.',
+    noMoreHints:'لا مزيد من التلميحات.',
+    predictTitle:'توقّع!', predictSub:'أين سينتهي الروبوت؟',
+    predictRight:'توقع صحيح! +5 نقاط إضافية', predictWrong:'ليس هذه المرة — شاهد!',
+    predictSkip:'تخطي التوقع',
+    tagsCSTA:'التفكير الحاسوبي', tagsISTE:'مفاهيم الروبوتات',
+    blockForward:'تقدّم', blockTurnL:'يسار', blockTurnR:'يمين', blockBeep:'صفير',
+    blockIfTouch:'إذا لمس', blockIfLight:'إذا ضوء ساطع', blockIfDist:'إذا كانت المسافة أقل من ٢',
+    blockRepeat:'كرّر ٣×', blockRepeatBase:'كرّر',
+    wrongPin:'رمز غير صحيح.',
+    statLevels:'مستويات منجزة', statStars:'النجوم', statXP:'مجموع الخبرة', statHints:'تلميحات مستخدمة',
+    masteryTitle:'خريطة إتقان المهام', detailedTitle:'تفاصيل التقدم', reportLevel:'المستوى', reportName:'المهمة', reportStatus:'الحالة', reportStars:'النجوم', reportDone:'مكتمل', reportPending:'لم يبدأ', reportTotalXP:'مجموع الخبرة',
+    certHeading:'شهادة إنجاز', certSub:'أكاديمية الروبوتات', certIntro:'تُمنح هذه الشهادة بكل فخر إلى', certTeacher:'مصمم التجربة التعليمية', certAuthor:'تصميم وتطوير عمرو المكردي', certPrint:'🖨 طباعة الشهادة', pinPlaceholder:'رمز العرض', cancel:'إلغاء',
+    speakNoSupport:'النطق غير متاح في هذا المتصفح.',
+    labTitle:'🧪 مختبر تجارب المستشعرات', labIntro:'اختر مستشعرًا وغيّر ما يكتشفه، ثم شغّل التجربة. لاحظ كيف تغيّر قراءة المستشعر قرار الروبوت.',
+    labTouch:'مستشعر اللمس', labDistance:'مستشعر المسافة', labLight:'مستشعر الضوء', labBlocked:'عائق يلامس المستشعر', labClear:'لا يوجد تلامس',
+    labDistance0:'الجدار أمامه مباشرة', labDistance1:'خانة خالية قبل الجدار', labDistance2:'خانتان خاليتان قبل الجدار', labDistance3:'٣ خانات خالية قبل الجدار',
+    labBright:'بلاطة مضيئة', labDim:'بلاطة مظلمة', labRun:'▶ شغّل التجربة', labReading:'استشعار · قراءة المستشعر', labDecision:'تفكير · قرار البرنامج', labAction:'تصرف · استجابة الروبوت',
+    labReady:'اختر حالة ثم شغّل التجربة لمشاهدة دورة استشعار ← تفكير ← تصرف.',
+    labTouchBlocked:'تم اكتشاف التلامس. شرط مستشعر اللمس صحيح.', labTouchClear:'لم يتم اكتشاف تلامس. شرط مستشعر اللمس غير صحيح.',
+    labDistNear:'توجد {n} خانات خالية قبل الجدار. شرط المسافة أقل من ٢ صحيح.', labDistFar:'توجد {n} خانات خالية قبل الجدار. شرط المسافة أقل من ٢ غير صحيح.',
+    labLightBright:'تم اكتشاف ضوء ساطع. شرط الضوء صحيح.', labLightDim:'لم يتم اكتشاف ضوء ساطع. شرط الضوء غير صحيح.',
+    labTouchAction:'يمكن للبرنامج إيقاف الروبوت أو جعله يستدير كي لا يصطدم بالعائق.', labTouchMove:'المسار خالٍ، لذلك يستطيع الروبوت التقدم.',
+    labNearAction:'ينبغي أن يتوقف الروبوت أو يستدير لأن العائق قريب.', labFarAction:'يستطيع الروبوت التقدم ما دامت المسافة آمنة.',
+    labBrightAction:'يستطيع الروبوت اتباع البلاطة المضيئة أو مواصلة السير في المسار المنار.', labDimAction:'ينتظر الروبوت أو يبحث عن مسار أكثر إضاءة.',
+    quizTitle:'🧠 اختبر فهمك بسرعة', quizIntro:'اختر إجابة لكل سؤال. اقرأ التغذية الراجعة للتحقق من فهمك.',
+    quizQ1:'أي جزء من الروبوت يجمع المعلومات من البيئة؟', quizQ1A:'المستشعر', quizQ1B:'المتحكم', quizQ1C:'المشغّل', quizQ1Why:'تكتشف المستشعرات أشياء مثل اللمس والمسافة والضوء، وتنقل المعلومات إلى المتحكم.',
+    quizQ2:'ما وظيفة المتحكم؟', quizQ2A:'يجمع الضوء', quizQ2B:'يتبع البرنامج ويتخذ القرارات', quizQ2C:'يحرك العجلات مباشرة', quizQ2Why:'يعالج المتحكم مدخلات المستشعرات ويتبع تعليمات البرنامج ليحدد ما سيحدث بعد ذلك.',
+    quizQ3:'ما البرنامج؟', quizQ3A:'قائمة من التعليمات', quizQ3B:'إحدى عجلات الروبوت', quizQ3C:'نوع من المستشعرات', quizQ3Why:'البرنامج مجموعة مرتبة من التعليمات تخبر الروبوت بما يجب فعله خطوة بخطوة.',
+    quizCorrect:'إجابة صحيحة! أحسنت التفكير.', quizIncorrect:'ليست الإجابة الصحيحة تمامًا. اقرأ التفسير وتابع السؤال التالي.', quizScore:'أجبت عن {n} من أصل ٣ إجابات صحيحة.',
+    cycleNext:'الخطوة التالية ←', cycleReplay:'↻ أعد الدورة', cycleMessageSense:'أولًا، يجمع المستشعر معلومات عن البيئة المحيطة.', cycleMessageThink:'بعد ذلك، يفحص المتحكم البرنامج ويحدد ما يجب فعله.', cycleMessageAct:'أخيرًا، ينفذ المشغّل الفعل. ثم تبدأ الدورة من جديد.',
+    glossary:[['روبوت','آلة تستشعر وتفكر وتتصرف.'],['مستشعر','يجمع المعلومات من البيئة.'],['متحكم','"العقل" الذي يعالج البيانات ويقرر.'],['مشغّل','يحرّك الروبوت.'],['خوارزمية','قائمة تعليمات خطوة بخطوة.'],['برنامج','تعليمات مكتوبة للحاسوب.'],['حلقة','تكرار مجموعة من التعليمات.']],
+    toastNewBadge:'🏅 شارة جديدة: {b}',
+    aboutLead:'بنهاية هذا الدرس، ستتمكن من شرح الأجزاء الأساسية للروبوت، وتوضيح كيف يستشعر ويستجيب، وكتابة برنامج بسيط لتوجيهه.',
+    aboutRoleTitle:'ستكتشف', aboutRole:'وظائف المستشعرات والمتحكم والمشغّلات، وكيف تعمل معًا.',
+    aboutFlowTitle:'ستتدرّب على', aboutFlow:'قراءة شبكة الروبوت، وترتيب الأوامر، واستخدام شرط المستشعر، وتكرار التعليمات، وتوقّع النتائج وتصحيح الأخطاء.',
+    aboutModulesTitle:'كيف تسير الحصة؟', aboutModules:'استكشف شرحًا قصيرًا، وجرّب مستشعرًا، وأجب عن أسئلة سريعة، ثم طبّق من خلال تحديات البرمجة والتجربة الحرة.',
+    aboutTechTitle:'نصيحة للتعلّم', aboutTech:'لا تتسرع في الضغط على تشغيل. توقّع أولًا ما سيفعله الروبوت، ثم اختبر فكرتك واشرح سبب النتيجة.',
+    aboutScopeTitle:'جرّب واختبر وتعلّم', aboutScope:'عندما لا يعمل البرنامج كما توقعت، فهذه معلومة مفيدة. راقب النتيجة، وحدد التعليمة التي سببتها، وغيّر شيئًا واحدًا ثم أعد المحاولة.',
+    aboutOutcomesTitle:'تذكّر', aboutOutcomes:'الروبوت لا يقرر من تلقاء نفسه؛ فالمستشعرات تجمع المعلومات، والمتحكم ينفّذ منطق البرنامج، والمشغّلات تنفّذ الفعل.',
+    roleLabel:'الدرس', audienceLabel:'الفئة المستهدفة', durationLabel:'الوقت المقترح', approachLabel:'المنهجية',
+    roleValue:'مقدمة إلى الروبوتات', audienceValue:'طلاب المرحلة الابتدائية · نحو ٧–١١ سنة', durationValue:'نحو ٣٥–٤٠ دقيقة', approachValue:'استكشف · توقّع · طبّق · تأمّل',
+    childAction:'ثم نفّذ', repeatCount:'عدد مرات التكرار', moveUp:'تحريك لأعلى', moveDown:'تحريك لأسفل', removeBlock:'حذف الكتلة',
+    equipSensor:'تحتاج هذه المهمة إلى المستشعر المناسب. افتح بناء الروبوت وثبّته أولًا.',
+    sensorNotice:'المكوّن المطلوب: مستشعر {sensor}. المستشعر الحالي: {current}.',
+    sensorReading:'فحص المستشعر — {sensor}: {reading}. نتيجة الشرط: {result}.',
+    missingConcept:'وصلت إلى الهدف، لكن هذه المهمة تتطلب أيضًا استخدام كتلة {concept}. أضفها ثم أعد تشغيل البرنامج.',
+    noHardware:'يحتاج الروبوت إلى متحكم ومشغّل للحركة قبل تشغيل المهمة.',
+    certLocked:'أكمل المهام الاثنتي عشرة لفتح شهادة الإكمال.',
+    certPartial:'تقدمك حتى الآن: {done}/12 مهمة. هذه معاينة للتقدم وليست شهادة إكمال.',
+    certComplete:'أكملت المهام الاثنتي عشرة. توثق هذه الشهادة إكمال تجربة أكاديمية الروبوتات التعليمية.',
+    teacherLocalNote:'عرض محلي تجريبي فقط · البيانات محفوظة في هذا المتصفح · لا توجد قائمة صفية أو مزامنة سحابية.',
+    sensorLightName:'الضوء', sensorDistanceName:'المسافة', sensorTouchName:'اللمس', sensorOn:'مفعّل', sensorOff:'غير مفعّل', conditionTrue:'صحيح', conditionFalse:'خطأ', cellUnit:'خانة', cellsUnit:'خانات',
+    blockChildForward:'تقدّم', blockChildTurnL:'استدر يسارًا', blockChildTurnR:'استدر يمينًا', blockChildBeep:'أصدر صفيرًا',
+    badgeFirstSteps:'الخطوات الأولى', badgeSensor:'مستكشف المستشعرات', badgeLoop:'سيد الحلقات', badgeDebug:'المصحح', badgeWorld:'بطل العالم', badgePerfect:'خبير النجوم الثلاث',
+    presOn:'وضع العرض مفعّل', presOff:'وضع العرض مغلق',
+    credit:'تصميم وتطوير <span>عمرو المكردي</span>'
+  }
+};
+
+const SANDBOX_LEVEL = {
+  grid: 5,
+  walls: [{r:2,c:2}],
+  start: {r:0, c:0, d:1},
+  goal: {r:4, c:4},
+  lights: []
+};
+
+const LEVELS = [
+  { id:1, w:1, name:{en:'First Steps',ar:'الخطوات الأولى'}, grid:5, walls:[], start:{r:2,c:0,d:1}, goal:{r:2,c:2}, lights:[],
+    blocks:['forward'], stars:[2,4,99],
+    obj:{en:['Move the robot to the star.'],ar:['حرّك الروبوت إلى النجمة.']},
+    hints:{en:['Use TWO Forward blocks.','Drag two Forward blocks in a row.','Add Forward, then Forward again.'],
+           ar:['استخدم كتلتي "تقدّم".','اسحب كتلتي "تقدّم" متتاليتين.','أضف "تقدّم" ثم "تقدّم".']} },
+  { id:2, w:1, name:{en:'Turn Left',ar:'استدارة يسار'}, grid:5, walls:[], start:{r:2,c:0,d:1}, goal:{r:0,c:2}, lights:[],
+    blocks:['forward','turnL'], stars:[5,8,99],
+    obj:{en:['Combine Forward and Turn Left.'],ar:['اجمع بين التقدم والاستدارة يسارًا.']},
+    hints:{en:['Go forward twice, turn left, then forward twice.','F, F, Turn Left, F, F.','Add: Forward, Forward, Turn Left, Forward, Forward.'],
+           ar:['تقدّم مرتين، استدر يسارًا، ثم تقدّم مرتين.','ت، ت، يسار، ت، ت.','أضف: تقدّم، تقدّم، يسار، تقدّم، تقدّم.']} },
+  { id:3, w:1, name:{en:'Turn Right',ar:'استدارة يمين'}, grid:5, walls:[], start:{r:0,c:0,d:1}, goal:{r:2,c:2}, lights:[],
+    blocks:['forward','turnR'], stars:[5,8,99],
+    obj:{en:['Use Turn Right to navigate.'],ar:['استخدم الاستدارة يمينًا.']},
+    hints:{en:['Forward twice, turn right, then forward twice.','F, F, Turn Right, F, F.','Add: Forward, Forward, Turn Right, Forward, Forward.'],
+           ar:['تقدّم مرتين، استدر يمينًا، ثم تقدّم مرتين.','ت، ت، يمين، ت، ت.','أضف: تقدّم، تقدّم، يمين، تقدّم، تقدّم.']} },
+  { id:4, w:1, name:{en:'Debug: Off Course',ar:'تصحيح: خارج المسار'}, grid:5, walls:[], start:{r:2,c:0,d:1}, goal:{r:2,c:4}, lights:[],
+    blocks:['forward','turnL','turnR'], stars:[4,6,99], debug:true,
+    broken:{en:['forward','forward','turnL','forward','forward'],ar:['forward','forward','turnL','forward','forward']},
+    obj:{en:['Find and fix the bug. Reach the far-right star.'],ar:['اكتشف الخطأ وأصلحه. اصل إلى النجمة.']},
+    hints:{en:['Run it and watch where it goes.','The robot turns up instead of continuing right.','Remove the Turn Left block.'],
+           ar:['شغّله وشاهد أين يذهب.','الروبوت يستدير لأعلى.','احذف كتلة الاستدارة يسارًا.']} },
+  { id:5, w:2, name:{en:'Touch Sensor: Stop & Turn',ar:'مستشعر اللمس: توقّف واستدر'}, grid:5, walls:[{r:2,c:1}], start:{r:2,c:0,d:1}, goal:{r:0,c:0}, lights:[], requiredSensor:'touch', requiredBlocks:['ifTouch'],
+    blocks:['forward','turnL','ifTouch'], stars:[3,4,99],
+    obj:{en:['Equip the touch sensor. Use If Touch → Turn Left, then move forward twice to reach the star safely.'],ar:['ثبّت مستشعر اللمس. استخدم إذا لمس ← استدر يسارًا، ثم تقدّم خطوتين للوصول إلى النجمة بأمان.']},
+    hints:{en:['The wall is directly in front of Bolt. What can detect contact?','Add If Touch and change its child action to Turn Left.','Then add two Forward blocks to move north to the star.'],
+           ar:['يوجد الجدار أمام بولت مباشرة. ما المستشعر الذي يكتشف التلامس؟','أضف كتلة إذا لمس وغيّر أمرها الداخلي إلى استدر يسارًا.','ثم أضف كتلتي تقدّم للتحرك شمالًا نحو النجمة.']} },
+  { id:6, w:2, name:{en:'Bright Path',ar:'الطريق المضيء'}, grid:5, walls:[], start:{r:0,c:0,d:1}, goal:{r:0,c:4}, lights:[{r:0,c:1},{r:0,c:2},{r:0,c:3},{r:0,c:4}], requiredSensor:'light', requiredBlocks:['ifLight'],
+    blocks:['forward','ifLight'], stars:[4,5,99],
+    obj:{en:['Equip the light sensor. Move onto the bright path, then use If Light to follow it to the star.'],ar:['ثبّت مستشعر الضوء. انتقل إلى المسار المضيء، ثم استخدم شرط إذا كان الضوء ساطعًا لاتباعه حتى النجمة.']},
+    hints:{en:['Move forward to the first bright tile.','Use If Light → Forward three times.','The program is: Forward, If Light, If Light, If Light.'],
+           ar:['تقدّم إلى أول بلاطة مضيئة.','استخدم إذا كان الضوء ساطعًا ← تقدّم ثلاث مرات.','البرنامج: تقدّم، إذا كان الضوء ساطعًا، إذا كان الضوء ساطعًا، إذا كان الضوء ساطعًا.']} },
+  { id:7, w:2, name:{en:'Safe Distance',ar:'مسافة آمنة'}, grid:5, walls:[{r:2,c:4}], start:{r:2,c:0,d:1}, goal:{r:2,c:3}, lights:[], requiredSensor:'distance', requiredBlocks:['ifDist'],
+    blocks:['forward','ifDist'], stars:[3,4,99],
+    obj:{en:['Equip the distance sensor. Move two cells, then use If Distance < 2 to approach the target safely.'],ar:['ثبّت مستشعر المسافة. تقدّم خانتين، ثم استخدم شرط إذا كانت المسافة أقل من ٢ للوصول إلى الهدف بأمان.']},
+    hints:{en:['First move forward twice.','At column 3, the wall is one clear cell away.','Use If Distance < 2 → Forward.'],
+           ar:['تقدّم أولًا مرتين.','عند العمود الثالث تبقى خانة فارغة واحدة قبل الجدار.','استخدم إذا كانت المسافة أقل من ٢ ← تقدّم.']} },
+  { id:8, w:2, name:{en:'Debug: Wrong Turn',ar:'تصحيح: استدارة خاطئة'}, grid:5, walls:[], start:{r:2,c:0,d:1}, goal:{r:2,c:4}, lights:[],
+    blocks:['forward','turnL','turnR'], stars:[4,6,99], debug:true,
+    broken:{en:['forward','forward','turnR','forward','forward'],ar:['forward','forward','turnR','forward','forward']},
+    obj:{en:['The robot turns the wrong way. Fix the bug!'],ar:['الروبوت يستدير بالاتجاه الخاطئ. صحح الخطأ!']},
+    hints:{en:['The goal is on the same row!','The robot turns down instead of continuing right.','Remove the Turn Right block.'],
+           ar:['الهدف في نفس الصف!','الروبوت يستدير للأسفل بدلاً من اليمين.','احذف كتلة الاستدارة يمينًا.']} },
+  { id:9, w:3, name:{en:'Repeat 3×',ar:'كرّر ٣×'}, grid:5, walls:[], start:{r:2,c:0,d:1}, goal:{r:2,c:3}, lights:[],
+    blocks:['forward','repeat'], stars:[1,2,99],
+    obj:{en:['Use a Repeat block.'],ar:['استخدم كتلة تكرار.']},
+    hints:{en:['Repeat block repeats the next block.','Repeat 3 times → Forward.','Add a Repeat block (3 times).'],
+           ar:['كتلة التكرار تكرر الكتلة التالية.','كرّر 3 مرات ← تقدّم.','أضف كتلة تكرار (3).']} },
+  { id:10, w:3, name:{en:'Repeat and Turn',ar:'كرّر واستدر'}, grid:5, walls:[{r:2,c:3}], start:{r:2,c:0,d:1}, goal:{r:0,c:4}, lights:[],
+    blocks:['forward','turnL','turnR'], stars:[8,10,99],
+    obj:{en:['Combine movement with turns.'],ar:['اجمع الحركة مع الاستدارات.']},
+    hints:{en:['Turn up before the wall, then right again.','F F, TL, F F, TR, F F.','Add: F, F, TL, F, F, TR, F, F.'],
+           ar:['استدر للأعلى قبل الجدار ثم لليمين.','ت ت، يسار، ت ت، يمين، ت ت.','أضف: ت، ت، يسار، ت، ت، يمين، ت، ت.']} },
+  { id:11, w:3, name:{en:'Master Path',ar:'المسار المتقدم'}, grid:5, walls:[{r:1,c:1},{r:3,c:3}], start:{r:0,c:0,d:1}, goal:{r:4,c:4}, lights:[],
+    blocks:['forward','turnL','turnR'], stars:[9,13,99],
+    obj:{en:['Chart a safe course around the obstacles.'],ar:['ارسم مسارًا آمنًا حول العقبات.']},
+    hints:{en:['Go right along the top, then down the right side.','F F F F, TR, F F F F.','Add: Forward×4, Turn Right, Forward×4.'],
+           ar:['اذهب يمينًا بمحاذاة الأعلى ثم انزل.','ت ت ت ت، يمين، ت ت ت ت.','أضف: تقدّم×4، يمين، تقدّم×4.']} },
+  { id:12, w:3, name:{en:'Debug: Loop Bug',ar:'تصحيح: خطأ حلقة'}, grid:5, walls:[], start:{r:2,c:0,d:1}, goal:{r:2,c:3}, lights:[],
+    blocks:['forward','repeat'], stars:[1,3,99], debug:true,
+    broken:{en:['repeat2'],ar:['repeat2']},
+    obj:{en:['The Repeat block runs too few times. Fix it!'],ar:['كتلة التكرار تعمل مرات قليلة. أصلحها!']},
+    hints:{en:['Run it — the robot stops one cell short.','The Repeat block only runs 2 times.','Add a Forward block after the Repeat, or replace it with Repeat 3×.'],
+           ar:['شغّله — الروبوت يتوقف قبل الهدف بخانة واحدة.','كتلة التكرار تعمل مرتين فقط.','أضف كتلة تقدّم بعد التكرار، أو استبدلها بكتلة تكرار ٣×.']} }
+];
+
+const state = {
+  lang:'en', theme:'light', sound:true, presentation:false, difficulty:'standard',
+  nickname:'', avatar:'blue', xp:0, levels:{}, hintsUsed:0, hintUseByLevel:{}, badges:{},
+  hardware:{sensor:'touch', controller:'basic', actuator:'wheels'},
+  currentLevel:null, program:[], trace:[], traceIdx:0, robot:{r:0,c:0,d:1},
+  running:false, predictDone:false, teacherUnlocked:false,
+  sandboxProgram:[], sandboxRobot:null, sandboxRunning:false, sandboxTrace:[], sandboxTraceIdx:0
+};
+
+function save(){
+  try{
+    localStorage.setItem('ra_state', JSON.stringify({
+      lang:state.lang, theme:state.theme, sound:state.sound,
+      presentation:state.presentation, difficulty:state.difficulty,
+      nickname:state.nickname, avatar:state.avatar, xp:state.xp,
+      levels:state.levels, hintsUsed:state.hintsUsed, hintUseByLevel:state.hintUseByLevel, badges:state.badges, hardware:state.hardware
+    }));
+  }catch(e){}
+}
+function load(){
+  try{
+    const raw = localStorage.getItem('ra_state');
+    if(!raw) return;
+    const s = JSON.parse(raw);
+    Object.assign(state, s);
+  }catch(e){}
+}
+load();
+
+const $ = id => document.getElementById(id);
+const $$ = sel => document.querySelectorAll(sel);
+const T = (k) => (I18N[state.lang] && I18N[state.lang][k]) || (I18N.en[k] || k);
+const TN = (obj) => obj ? (obj[state.lang] || obj.en) : '';
+const TA = (obj) => obj ? (obj[state.lang] || obj.en) : [];
+
+function toast(msg){
+  const el = $('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(()=>el.classList.remove('show'), 2800);
+}
+
+let actx = null;
+function initAudio(){
+  if(!actx){
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(AC) actx = new AC();
+    }catch(e){}
+  }
+  if(actx && actx.state === 'suspended') actx.resume().catch(()=>{});
+}
+document.addEventListener('pointerdown', initAudio, {once:true});
+document.addEventListener('keydown', initAudio, {once:true});
+
+function tone(freq, dur, type='sine', vol=0.08, delay=0){
+  if(!state.sound) return;
+  initAudio();
+  if(!actx) return;
+  try{
+    const t = actx.currentTime + delay;
+    const osc = actx.createOscillator();
+    const gain = actx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain); gain.connect(actx.destination);
+    osc.start(t); osc.stop(t + dur);
+  }catch(e){}
+}
+const SFX = {
+  click: ()=> tone(600, 0.05, 'square', 0.04),
+  move: ()=> tone(500, 0.05, 'square', 0.05),
+  turn: ()=> tone(620, 0.06, 'sine', 0.06),
+  bump: ()=> tone(140, 0.18, 'sawtooth', 0.09),
+  ok: ()=>{ tone(660, 0.09, 'triangle', 0.08); tone(880, 0.15, 'triangle', 0.08, 0.09); },
+  win: ()=>{ [523,659,784,1046].forEach((f,i)=> tone(f, 0.18, 'triangle', 0.08, i*0.09)); },
+  fail: ()=> tone(220, 0.2, 'sawtooth', 0.07)
+};
+
+let speaking = false;
+function stopSpeech(){
+  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  speaking = false;
+  updateListenBtn();
+}
+function speakScreen(){
+  if(speaking){ stopSpeech(); return; }
+  if(!('speechSynthesis' in window)){ toast(T('speakNoSupport')); return; }
+  const active = document.querySelector('.screen.active');
+  if(!active) return;
+  let text = active.innerText.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2190}-\u{21FF}\u{FE0F}\u{200D}\u{20E3}]/gu,'');
+  text = text.replace(/\s+/g,' ').trim().slice(0, 4000);
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = state.lang === 'ar' ? 'ar-SA' : 'en-US';
+  utt.rate = 0.95;
+  utt.onend = ()=>{ speaking=false; updateListenBtn(); };
+  utt.onerror = ()=>{ speaking=false; updateListenBtn(); };
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utt);
+  speaking = true;
+  updateListenBtn();
+}
+function updateListenBtn(){
+  const b = $('listenBtn');
+  if(!b) return;
+  b.innerHTML = speaking ? `⏹ <span>${T('listen')}</span>` : `🔈 <span>${T('listen')}</span>`;
+  b.setAttribute('aria-pressed', speaking?'true':'false');
+}
+
+const ROBOT_COLORS = {blue:'#3b82f6', green:'#10b981', orange:'#f59e0b', purple:'#8b5cf6', pink:'#ec4899'};
+
+/* 
+  تصميم الروبوت في الشبكة مع مؤشر اتجاه واضح جداً (سهم/مقدمة مضيئة في الأعلى)
+  بحيث عندما يلتف الروبوت (d = 0: شمال/أعلى، d = 1: شرق/يمين، d = 2: جنوب/أسفل، d = 3: غرب/يسار)
+  يدور جسم الروبوت وتكون مقدمته (العينان + المؤشر المضيء) متجهة نحو مسار حركته الفعلي!
+*/
+function gridRobotSVG(expr, color, size){
+  expr = expr || 'idle';
+  color = color || '#3b82f6';
+  size = size || 44;
+  const eyeColor = expr === 'confused' ? '#ff9a90' : (expr === 'happy' ? '#63df9a' : '#38bdf8');
+  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- ظل -->
+    <circle cx="50" cy="52" r="40" fill="rgba(0,0,0,0.18)"/>
+    <!-- العجلات الجانبية -->
+    <rect x="10" y="28" width="12" height="44" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <rect x="78" y="28" width="12" height="44" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <!-- خطوط العجلات -->
+    <line x1="12" y1="38" x2="20" y2="38" stroke="#64748b" stroke-width="2"/>
+    <line x1="12" y1="50" x2="20" y2="50" stroke="#64748b" stroke-width="2"/>
+    <line x1="12" y1="62" x2="20" y2="62" stroke="#64748b" stroke-width="2"/>
+    <line x1="80" y1="38" x2="88" y2="38" stroke="#64748b" stroke-width="2"/>
+    <line x1="80" y1="50" x2="88" y2="50" stroke="#64748b" stroke-width="2"/>
+    <line x1="80" y1="62" x2="88" y2="62" stroke="#64748b" stroke-width="2"/>
+    <!-- الجسم الرئيسي -->
+    <rect x="20" y="22" width="60" height="58" rx="16" fill="${color}" stroke="#ffffff" stroke-width="3"/>
+    <!-- مقدمة الروبوت / قناع العينين في الأعلى (يشير لاتجاه الحركة) -->
+    <rect x="26" y="24" width="48" height="22" rx="10" fill="#0f172a"/>
+    <!-- العينان في المقدمة -->
+    <circle cx="38" cy="34" r="5" fill="${eyeColor}"/>
+    <circle cx="62" cy="34" r="5" fill="${eyeColor}"/>
+    <!-- مؤشر سهم أمامي واضح لتحديد الاتجاه بدقة -->
+    <polygon points="50,4 37,19 63,19" fill="#fbbf24" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+    <!-- هوائي خلفي -->
+    <circle cx="50" cy="64" r="7" fill="#0f172a" opacity="0.35"/>
+    <circle cx="50" cy="64" r="3.5" fill="#fbbf24"/>
+  </svg>`;
+}
+
+function robotSVG(expr, color, size){
+  expr = expr || 'idle';
+  color = color || '#3b82f6';
+  size = size || 60;
+  const eyes = {
+    idle: `<circle cx="35" cy="52" r="6" fill="#fff"/><circle cx="65" cy="52" r="6" fill="#fff"/><circle cx="35" cy="52" r="3" fill="#0d141c"/><circle cx="65" cy="52" r="3" fill="#0d141c"/>`,
+    happy: `<path d="M29 52 Q35 46 41 52" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M59 52 Q65 46 71 52" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    thinking: `<circle cx="35" cy="52" r="5" fill="#fff"/><circle cx="65" cy="52" r="5" fill="#fff"/><circle cx="37" cy="49" r="2.5" fill="#0d141c"/><circle cx="67" cy="49" r="2.5" fill="#0d141c"/>`,
+    confused: `<circle cx="35" cy="52" r="5" fill="#fff"/><circle cx="65" cy="52" r="5" fill="#fff"/><circle cx="35" cy="54" r="2.5" fill="#0d141c"/><circle cx="65" cy="54" r="2.5" fill="#0d141c"/><path d="M28 44 L42 40" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M72 44 L58 40" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`
+  };
+  const mouths = {
+    idle: `<rect x="42" y="70" width="16" height="4" rx="2" fill="#0d141c"/>`,
+    happy: `<path d="M38 68 Q50 80 62 68" stroke="#0d141c" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    thinking: `<circle cx="50" cy="72" r="3" fill="#0d141c"/>`,
+    confused: `<path d="M40 72 Q45 68 50 72 Q55 76 60 72" stroke="#0d141c" stroke-width="3" fill="none" stroke-linecap="round"/>`
+  };
+  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="50" cy="95" rx="32" ry="3" fill="rgba(0,0,0,0.15)"/>
+    <rect x="18" y="26" width="64" height="62" rx="16" fill="${color}"/>
+    <rect x="26" y="14" width="48" height="20" rx="8" fill="${color}" opacity="0.85"/>
+    <circle cx="50" cy="8" r="5" fill="#fbbf24"/>
+    <line x1="50" y1="13" x2="50" y2="20" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="24" y="32" width="52" height="36" rx="14" fill="#0d141c"/>
+    ${eyes[expr] || eyes.idle}
+    ${mouths[expr] || mouths.idle}
+    <circle cx="16" cy="60" r="6" fill="${color}"/>
+    <circle cx="84" cy="60" r="6" fill="${color}"/>
+    <rect x="30" y="84" width="12" height="8" rx="3" fill="#1a2531"/>
+    <rect x="58" y="84" width="12" height="8" rx="3" fill="#1a2531"/>
+  </svg>`;
+}
+function updateMascot(expr){
+  const el = $('mascotHero');
+  if(el) el.innerHTML = robotSVG(expr || 'idle', ROBOT_COLORS[state.avatar] || '#3b82f6', 180);
+}
+
+/* ============================================================
+   تحديث موقع واتجاه (دوران) الروبوت في الشبكة بسلاسة
+   الاتجاهات: d = 0 (أعلى 0deg), d = 1 (يمين 90deg), d = 2 (أسفل 180deg), d = 3 (يسار 270deg)
+   نستخدم زاوية تراكمية حتى يدور الروبوت لأقصر جهة (90 درجة يميناً أو -90 درجة يساراً)
+   ============================================================ */
+function positionRobot(robotEl, gridEl, r, c, d, expr){
+  if(!robotEl || !gridEl) return;
+  const dir = (typeof d === 'number') ? d : 1;
+  const cs = parseInt(getComputedStyle(gridEl).getPropertyValue('--cell-size')) || 48;
+  const gap = 2, pad = 4;
+  const tx = pad + c * (cs + gap);
+  const ty = pad + r * (cs + gap);
+
+  robotEl.style.setProperty('--tx', tx+'px');
+  robotEl.style.setProperty('--ty', ty+'px');
+  robotEl.style.transform = `translate(${tx}px, ${ty}px)`;
+  robotEl.style.width = cs + 'px';
+  robotEl.style.height = cs + 'px';
+
+  // إنشاء عنصر الدوران الداخلي مرة واحدة والحفاظ عليه ليتم تطبيق transition بسلاسة عند الالتفاف
+  let rot = robotEl.querySelector('.robot-rotator');
+  if(!rot){
+    rot = document.createElement('div');
+    rot.className = 'robot-rotator';
+    robotEl.innerHTML = '';
+    robotEl.appendChild(rot);
+  }
+
+  // حساب الزاوية التراكمية لأقصر مسار دوران (يمين +90 أو يسار -90)
+  const targetMod = ((dir % 4) + 4) % 4;
+  let currentAngle = typeof robotEl._angle === 'number' ? robotEl._angle : (targetMod * 90);
+  const currentMod = (((Math.round(currentAngle / 90)) % 4) + 4) % 4;
+  let diff = targetMod - currentMod;
+  if(diff === 3) diff = -1;
+  if(diff === -3) diff = 1;
+  if(typeof robotEl._angle !== 'number'){
+    currentAngle = targetMod * 90;
+  } else {
+    currentAngle += diff * 90;
+  }
+  robotEl._angle = currentAngle;
+
+  rot.style.transform = `rotate(${currentAngle}deg)`;
+  rot.innerHTML = gridRobotSVG(expr || 'idle', ROBOT_COLORS[state.avatar] || '#3b82f6', Math.min(cs-4, 46));
+}
+
+function goTo(screenId){
+  $$('.screen').forEach(s => s.classList.remove('active'));
+  const el = $(screenId);
+  if(el) el.classList.add('active');
+  stopSpeech();
+  state.running = false;
+  state.sandboxRunning = false;
+  if(screenId === 'settings') renderSettings();
+  if(screenId === 'worlds') renderWorlds();
+  if(screenId === 'builder') renderBuilder();
+  if(screenId === 'cert') renderCert();
+  if(screenId === 'about') renderAbout();
+  if(screenId === 'theory') renderTheory();
+  if(screenId === 'sandbox') initSandbox();
+  if(screenId === 'play' && state.currentLevel) renderPlay();
+  if(screenId === 'teacher') renderTeacher();
+  const main = document.querySelector('main');
+  if(main) main.scrollTop = 0;
+}
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-go]');
+  if(!btn) return;
+  SFX.click();
+  goTo(btn.getAttribute('data-go'));
+});
+
+document.addEventListener('click', e => {
+  if(e.target.closest('#themeBtn')){ SFX.click(); setTheme(state.theme === 'dark' ? 'light' : 'dark'); }
+  if(e.target.closest('#langBtn')){ SFX.click(); setLang(state.lang === 'en' ? 'ar' : 'en'); }
+  if(e.target.closest('#soundBtn')){ state.sound = !state.sound; save(); $('soundBtn').textContent = state.sound ? '🔊' : '🔇'; if(state.sound) SFX.click(); }
+  if(e.target.closest('#listenBtn')){ SFX.click(); speakScreen(); }
+  if(e.target.closest('#settingsBtn')){ SFX.click(); goTo('settings'); }
+  if(e.target.closest('#brandBtn')){ SFX.click(); goTo('home'); }
+  if(e.target.closest('#startBtn')){ SFX.click(); goTo('theory'); }
+  if(e.target.closest('#aboutBtn')){ SFX.click(); goTo('about'); }
+  if(e.target.closest('#lessonCardBtn')){ SFX.click(); goTo('about'); }
+  if(e.target.closest('#builderBtn')){ SFX.click(); goTo('builder'); }
+  if(e.target.closest('#missionsBtn')){ SFX.click(); goTo('worlds'); }
+  if(e.target.closest('#sandboxBtn')){ SFX.click(); goTo('sandbox'); }
+});
+
+function setTheme(theme){
+  state.theme = theme;
+  document.documentElement.setAttribute('data-theme', theme);
+  const btn = $('themeBtn');
+  if(btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+  save();
+}
+function setLang(lang){
+  state.lang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $('langBtn').innerHTML = `🌐 <span>${T('lang')}</span>`;
+  $('brandName').textContent = T('brand');
+  save();
+  refreshStaticText();
+  if($('worlds').classList.contains('active')) renderWorlds();
+  if($('settings').classList.contains('active')) renderSettings();
+  if($('cert').classList.contains('active')) renderCert();
+  if($('about').classList.contains('active')) renderAbout();
+  if($('theory').classList.contains('active')) renderTheory();
+  if($('builder').classList.contains('active')) renderBuilder();
+  if($('play').classList.contains('active') && state.currentLevel) renderPlay();
+  if($('sandbox').classList.contains('active')) renderSandboxProgram();
+  stopSpeech();
+}
+
+function refreshStaticText(){
+  $('homeTitle').textContent = T('homeTitle');
+  $('homeSub').textContent = T('homeSub');
+  $('startBtn').textContent = T('startMission');
+  $('aboutBtn').textContent = T('aboutLesson');
+  const qLabels = ['quickLesson','quickBuilder','quickMissions','quickSandbox'];
+  const qSubs = ['quickLessonSub','quickBuilderSub','quickMissionsSub','quickSandboxSub'];
+  document.querySelectorAll('.quick-card').forEach((c,i)=>{
+    const l = c.querySelector('.qc-label'); if(l) l.textContent = T(qLabels[i]);
+    const s = c.querySelector('.qc-sub'); if(s) s.textContent = T(qSubs[i]);
+  });
+  const tTitle = $('theoryTitle');
+  if(tTitle) tTitle.textContent = T('theoryTitle');
+  const tSub = $('theorySubtitle');
+  if(tSub) tSub.textContent = T('theorySubtitle');
+  const tBack = $('theoryBackBtn');
+  if(tBack) tBack.textContent = T('backHome');
+  const tStart = $('theoryStartBtn');
+  if(tStart) tStart.textContent = T('startPracticing');
+  $('aboutTitle').textContent = T('aboutTitle');
+  const aboutHeading = $('keyConcepts'); if(aboutHeading) aboutHeading.textContent = T('keyConcepts');
+  const strip = document.querySelectorAll('.project-strip [data-i18n]');
+  strip.forEach(el => { const key = el.getAttribute('data-i18n'); el.textContent = T(key); });
+  const credit = $('projectCredit'); if(credit) credit.textContent = T('projectCredit');
+  $('builderTitle').textContent = T('builderTitle');
+  $('builderSub').textContent = T('builderSub');
+  $('slotSensor').textContent = T('sensorLabel');
+  $('slotController').textContent = T('controllerLabel');
+  $('slotActuator').textContent = T('actuatorLabel');
+  $('worldsTitle').textContent = T('worldsTitle');
+  $('worldsSub').textContent = T('worldsSub');
+  $('playBackBtn').textContent = T('backToMap');
+  $('paletteLabel').textContent = T('blockPalette');
+  $('progLabel').textContent = T('programLabel');
+  $('runBtn').textContent = T('run');
+  $('stepBtn').textContent = T('step');
+  $('clearBtn').textContent = T('clear');
+  $('hintBtn').textContent = T('hint');
+  const objH = $('objHeading'); if(objH) objH.textContent = T('learningObjectives');
+  $('sandboxTitle').textContent = T('sandboxTitle');
+  $('sandboxSub').textContent = T('sandboxSub');
+  $('sandboxPalLabel').textContent = T('blockPalette');
+  $('sandboxProgLabel').textContent = T('programLabel');
+  $('sandboxRun').textContent = T('run');
+  $('sandboxClear').textContent = T('clear');
+  $('settingsTitle').textContent = T('settingsTitle');
+  $('setNameLabel').textContent = T('nickname');
+  $('setNameSub').textContent = T('nicknameSub');
+  $('nicknameInput').placeholder = T('nicknamePlaceholder');
+  $('setAvatarLabel').textContent = T('avatar');
+  $('setAvatarSub').textContent = T('avatarSub');
+  $('setDiffLabel').textContent = T('difficulty');
+  $('setDiffSub').textContent = T('difficultySub');
+  $('setPresLabel').textContent = T('presentation');
+  $('setPresSub').textContent = T('presentationSub');
+  const diffLabels = {easy:'diffEasy',standard:'diffStandard',challenge:'diffChallenge'};
+  document.querySelectorAll('#diffToggle [data-diff]').forEach(b=>b.textContent=T(diffLabels[b.dataset.diff]));
+  const presOff=document.querySelector('#presToggle [data-pres="off"]'); if(presOff) presOff.textContent=T('stateOff');
+  const presOn=document.querySelector('#presToggle [data-pres="on"]'); if(presOn) presOn.textContent=T('stateOn');
+  $('setXP').textContent = T('xpLabel');
+  $('setBadgesLabel').textContent = T('badgesLabel');
+  $('resetProgressBtn').textContent = T('resetProgress');
+  $('teacherTitle').textContent = T('teacherTitle');
+  $('pinTitle').textContent = T('pinTitle');
+  $('pinHint').textContent = T('pinHint');
+  const teacherNote=$('teacherLocalNote'); if(teacherNote) teacherNote.textContent=T('teacherLocalNote');
+  $('pinSubmit').textContent = T('unlock');
+  const pinInput=$('pinInput'); if(pinInput) pinInput.placeholder=T('pinPlaceholder');
+  const teacherCancel=$('teacherCancel'); if(teacherCancel) teacherCancel.textContent=T('cancel');
+  const mastery=$('masteryTitle'); if(mastery) mastery.textContent=T('masteryTitle');
+  const detailed=$('detailedTitle'); if(detailed) detailed.textContent=T('detailedTitle');
+  const certHeading=$('certHeading'); if(certHeading) certHeading.textContent=T('certHeading');
+  const certSub=$('certSub'); if(certSub) certSub.textContent=T('certSub');
+  const certIntro=$('certIntro'); if(certIntro) certIntro.textContent=T('certIntro');
+  const certTeacher=$('certTeacher'); if(certTeacher) certTeacher.textContent=T('certTeacher');
+  const certAuthor=$('certAuthor'); if(certAuthor) certAuthor.textContent=T('certAuthor');
+  const certPrint=$('printCert'); if(certPrint) certPrint.textContent=T('certPrint');
+  const cF = $('creditFooter'); if(cF) cF.innerHTML = T('credit');
+  updateListenBtn();
+}
+
+function renderTheory(){
+  const box = $('theoryBody');
+  if(!box) return;
+  const tm = $('theoryMascot');
+  if(tm) tm.innerHTML = robotSVG('idle', ROBOT_COLORS[state.avatar] || '#3b82f6', 120);
+  box.innerHTML = `
+    <div class="card">
+      <span class="lesson-kicker">${state.lang==='ar'?'مفاهيم أساسية · اكتشف ثم جرّب':'CORE IDEAS · DISCOVER THEN TRY'}</span>
+      <h3 style="color:var(--pri);font-size:1.12rem">🤖 ${T('theoryWhatIsTitle')}</h3>
+      <p style="margin-bottom:0">${T('theoryWhatIsText')}</p>
+      <div class="lesson-note">${state.lang==='ar'?'تخيّل روبوتًا أمام جدار: كيف يعرف أن الجدار موجود؟ وكيف يقرر ما الذي سيفعله؟':'Imagine a robot facing a wall: how does it know the wall is there, and how does it decide what to do?'}</div>
+    </div>
+
+    <h3 class="lesson-section-title"><span class="num">1</span>${T('theoryStaTitle')}</h3>
+    <div class="card">
+      <p class="small center">${T('theoryStaHint')}</p>
+      <div class="cycle-demo" id="cycleDemo">
+        <div class="cycle-card active" data-cycle-card="0"><div class="cycle-icon">👀</div><strong>${T('senseTitle')}</strong><p>${T('senseText')}</p></div>
+        <div class="cycle-card" data-cycle-card="1"><div class="cycle-icon">🧠</div><strong>${T('thinkTitle')}</strong><p>${T('thinkText')}</p></div>
+        <div class="cycle-card" data-cycle-card="2"><div class="cycle-icon">⚙️</div><strong>${T('actTitle')}</strong><p>${T('actText')}</p></div>
+      </div>
+      <div class="cycle-message" id="cycleMessage" aria-live="polite">${T('cycleMessageSense')}</div>
+      <div class="cycle-controls"><button class="btn btn-primary" id="cycleNext">${T('cycleNext')}</button></div>
+    </div>
+
+    <h3 class="lesson-section-title"><span class="num">2</span>${T('theoryPartsTitle')}</h3>
+    <div class="parts-grid">
+      <article class="part-explain"><span class="big">📡</span><strong>${T('theorySensorsName')}</strong><p>${T('theorySensorsDesc')}</p></article>
+      <article class="part-explain"><span class="big">🧠</span><strong>${T('theoryControllerName')}</strong><p>${T('theoryControllerDesc')}</p></article>
+      <article class="part-explain"><span class="big">⚙️</span><strong>${T('theoryActuatorsName')}</strong><p>${T('theoryActuatorsDesc')}</p></article>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3 style="color:var(--pri);font-size:1.05rem">📜 ${T('theoryProgramTitle')}</h3>
+      <p>${T('theoryProgramText')}</p>
+      <div class="theory-example">
+        <div class="te-block">⬆ ${T('blockForward')}</div>
+        <div class="te-block">⬆ ${T('blockForward')}</div>
+        <div class="te-block">↰ ${T('blockTurnL')}</div>
+        <div class="te-block">⬆ ${T('blockForward')}</div>
+      </div>
+      <p class="small" style="margin-bottom:0">${T('theoryExampleNote')}</p>
+    </div>
+
+    <h3 class="lesson-section-title"><span class="num">3</span>${T('labTitle')}</h3>
+    <div class="interactive-lab" id="sensorLab">
+      <p class="small">${T('labIntro')}</p>
+      <div class="lab-mode-row" role="group" aria-label="Sensor type">
+        <button class="lab-mode active" data-lab-mode="touch">👆 ${T('labTouch')}</button>
+        <button class="lab-mode" data-lab-mode="distance">📏 ${T('labDistance')}</button>
+        <button class="lab-mode" data-lab-mode="light">💡 ${T('labLight')}</button>
+      </div>
+      <div class="lab-choice-row" id="labChoices" role="group" aria-label="Sensor input"></div>
+      <button class="btn btn-primary" id="labRun">${T('labRun')}</button>
+      <div class="lab-readout" aria-live="polite">
+        <div class="lab-phase"><small>${T('labReading')}</small><strong id="labReadingValue">—</strong></div>
+        <div class="lab-phase"><small>${T('labDecision')}</small><strong id="labDecisionValue">—</strong></div>
+        <div class="lab-phase"><small>${T('labAction')}</small><strong id="labActionValue">—</strong></div>
+      </div>
+      <div class="lab-feedback" id="labFeedback" aria-live="polite">${T('labReady')}</div>
+    </div>
+
+    <h3 class="lesson-section-title"><span class="num">4</span>${T('quizTitle')}</h3>
+    <div class="card">
+      <p class="small">${T('quizIntro')}</p>
+      <div class="quiz-list" id="theoryQuiz">
+        ${[1,2,3].map((n)=>{
+          const correct = ['A','B','A'][n-1];
+          return `<article class="quiz-card" data-question="${n}">
+            <h4>${n}. ${T('quizQ'+n)}</h4>
+            <div class="quiz-options">
+              ${['A','B','C'].map(letter=>`<button class="quiz-option" data-answer="${letter}" data-correct="${letter===correct?'yes':'no'}">${T('quizQ'+n+letter)}</button>`).join('')}
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </article>`;
+        }).join('')}
+      </div>
+      <div class="quiz-summary" id="quizSummary" aria-live="polite"></div>
+    </div>
+  `;
+  setupCycleDemo();
+  setupSensorLab();
+  setupTheoryQuiz();
+}
+
+let cycleStepIndex = 0;
+function setupCycleDemo(){
+  const btn=$('cycleNext'); if(!btn) return;
+  const keys=['cycleMessageSense','cycleMessageThink','cycleMessageAct'];
+  const update=()=>{
+    document.querySelectorAll('[data-cycle-card]').forEach((el,i)=>el.classList.toggle('active',i===cycleStepIndex));
+    $('cycleMessage').textContent=T(keys[cycleStepIndex]);
+    btn.textContent=cycleStepIndex===2?T('cycleReplay'):T('cycleNext');
+  };
+  btn.onclick=()=>{cycleStepIndex=cycleStepIndex===2?0:cycleStepIndex+1;update();SFX.click();};
+  cycleStepIndex=0;update();
+}
+
+let sensorLabMode='touch';
+let sensorLabValue='blocked';
+function setupSensorLab(){
+  const choices=$('labChoices'); if(!choices) return;
+  sensorLabMode='touch';
+  sensorLabValue='blocked';
+  const choiceSets={
+    touch:[['blocked',T('labBlocked')],['clear',T('labClear')]],
+    distance:[['0',T('labDistance0')],['1',T('labDistance1')],['2',T('labDistance2')],['3',T('labDistance3')]],
+    light:[['bright',T('labBright')],['dim',T('labDim')]]
+  };
+  const renderChoices=()=>{
+    choices.innerHTML=choiceSets[sensorLabMode].map(([value,label])=>`<button class="lab-choice ${sensorLabValue===value?'active':''}" data-lab-value="${value}">${label}</button>`).join('');
+    choices.querySelectorAll('[data-lab-value]').forEach(b=>b.onclick=()=>{
+      sensorLabValue=b.dataset.labValue;renderChoices();resetSensorLabOutput();SFX.click();
+    });
+  };
+  const resetSensorLabOutput=()=>{
+    $('labReadingValue').textContent='—';$('labDecisionValue').textContent='—';$('labActionValue').textContent='—';$('labFeedback').textContent=T('labReady');
+  };
+  document.querySelectorAll('[data-lab-mode]').forEach(b=>b.onclick=()=>{
+    sensorLabMode=b.dataset.labMode;
+    sensorLabValue={touch:'blocked',distance:'1',light:'bright'}[sensorLabMode];
+    document.querySelectorAll('[data-lab-mode]').forEach(x=>x.classList.toggle('active',x===b));
+    renderChoices();resetSensorLabOutput();SFX.click();
+  });
+  $('labRun').onclick=runSensorExperiment;
+  renderChoices();
+  resetSensorLabOutput();
+}
+function runSensorExperiment(){
+  let reading='',decision='',action='',feedback='';
+  if(sensorLabMode==='touch'){
+    const active=sensorLabValue==='blocked';
+    reading=active?T('labTouchBlocked'):T('labTouchClear');
+    decision=active?(state.lang==='ar'?'إذا لمس = صحيح':'If Touch = TRUE'):(state.lang==='ar'?'إذا لمس = غير صحيح':'If Touch = FALSE');
+    action=active?T('labTouchAction'):T('labTouchMove');
+    feedback=active?(state.lang==='ar'?'لاحظ: المستشعر لا يكتشف الجدار إلا عند التلامس.':'Notice: the sensor detects the wall only when contact happens.'):(state.lang==='ar'?'لا يوجد تلامس، لذلك لا يعمل شرط اللمس.':'There is no contact, so the touch condition does not run.');
+  }else if(sensorLabMode==='distance'){
+    const n=Number(sensorLabValue),near=n<2;
+    reading=(state.lang==='ar'?'الخانات الخالية حتى الجدار: ':'Clear cells before wall: ')+n;
+    decision=near?(state.lang==='ar'?'المسافة < ٢ = صحيح':'Distance < 2 = TRUE'):(state.lang==='ar'?'المسافة < ٢ = غير صحيح':'Distance < 2 = FALSE');
+    action=near?T('labNearAction'):T('labFarAction');
+    feedback=near?T('labDistNear').replace('{n}',n):T('labDistFar').replace('{n}',n);
+  }else{
+    const bright=sensorLabValue==='bright';
+    reading=bright?T('labLightBright'):T('labLightDim');
+    decision=bright?(state.lang==='ar'?'إذا الضوء = صحيح':'If Light = TRUE'):(state.lang==='ar'?'إذا الضوء = غير صحيح':'If Light = FALSE');
+    action=bright?T('labBrightAction'):T('labDimAction');
+    feedback=bright?(state.lang==='ar'?'تتغير نتيجة الشرط بحسب شدة الضوء على البلاطة التي يقف عليها الروبوت.':'The condition changes according to the light on the tile where the robot is standing.'):(state.lang==='ar'?'غيّر الحالة إلى بلاطة مضيئة ولاحظ كيف يتغير القرار.':'Switch to a bright tile and notice how the decision changes.');
+  }
+  $('labReadingValue').textContent=reading;
+  $('labDecisionValue').textContent=decision;
+  $('labActionValue').textContent=action;
+  $('labFeedback').textContent=feedback;
+  SFX.ok();
+}
+
+function setupTheoryQuiz(){
+  const quiz=$('theoryQuiz'); if(!quiz) return;
+  let score=0,answered=0;
+  quiz.querySelectorAll('.quiz-card').forEach(card=>{
+    const q=Number(card.dataset.question);
+    card.querySelectorAll('[data-answer]').forEach(btn=>btn.onclick=()=>{
+      if(card.dataset.answered==='yes') return;
+      card.dataset.answered='yes';answered++;
+      const right=btn.dataset.correct==='yes';if(right) score++;
+      card.querySelectorAll('[data-answer]').forEach(opt=>{
+        opt.disabled=true;
+        if(opt.dataset.correct==='yes') opt.classList.add('correct');
+        else if(opt===btn) opt.classList.add('incorrect');
+      });
+      const feedback=card.querySelector('.quiz-feedback');
+      feedback.classList.add('show');
+      feedback.textContent=(right?T('quizCorrect')+' ':'')+(right?T('quizQ'+q+'Why'):T('quizIncorrect')+' '+T('quizQ'+q+'Why'));
+      if(answered===3){const summary=$('quizSummary');summary.style.display='block';summary.textContent=T('quizScore').replace('{n}',score);}
+      SFX[ right?'ok':'fail' ]();
+    });
+  });
+}
+
+function renderAbout(){
+  const box = $('glossaryBox');
+  const body = $('aboutBody');
+  if(!box || !body) return;
+  const cards = [
+    ['aboutRoleTitle','aboutRole'], ['aboutFlowTitle','aboutFlow'],
+    ['aboutModulesTitle','aboutModules'], ['aboutTechTitle','aboutTech'],
+    ['aboutOutcomesTitle','aboutOutcomes']
+  ];
+  body.innerHTML = `
+    <p class="case-lead">${T('aboutLead')}</p>
+    <div class="case-meta">
+      <div><strong>${T('roleLabel')}</strong><span>${T('roleValue')}</span></div>
+      <div><strong>${T('audienceLabel')}</strong><span>${T('audienceValue')}</span></div>
+      <div><strong>${T('durationLabel')}</strong><span>${T('durationValue')}</span></div>
+      <div><strong>${T('approachLabel')}</strong><span>${T('approachValue')}</span></div>
+    </div>
+    <div class="case-grid">${cards.map(([h,p]) => `<article class="case-card"><h3>${T(h)}</h3><p>${T(p)}</p></article>`).join('')}</div>
+    <article class="case-card scope"><h3>${T('aboutScopeTitle')}</h3><p>${T('aboutScope')}</p></article>
+  `;
+  const items = I18N[state.lang].glossary || I18N.en.glossary;
+  box.innerHTML = items.map(([k,v]) => `<div class="gloss-item"><strong>${k}</strong>${v}</div>`).join('');
+}
+
+const builderState = state.hardware;
+const BUILDER_OPTS = {
+  sensor:[
+    {id:'none', label:{en:'None', ar:'بدون'}},
+    {id:'touch', label:{en:'Touch', ar:'لمس'}},
+    {id:'distance', label:{en:'Distance', ar:'مسافة'}},
+    {id:'light', label:{en:'Light', ar:'ضوء'}}
+  ],
+  controller:[
+    {id:'none', label:{en:'None', ar:'بدون'}},
+    {id:'basic', label:{en:'Basic', ar:'أساسي'}},
+    {id:'advanced', label:{en:'Advanced', ar:'متقدم'}}
+  ],
+  actuator:[
+    {id:'none', label:{en:'None', ar:'بدون'}},
+    {id:'wheels', label:{en:'Wheels', ar:'عجلات'}},
+    {id:'arm', label:{en:'Robotic Arm', ar:'ذراع'}}
+  ]
+};
+function renderBuilder(){
+  ['sensor','controller','actuator'].forEach(kind=>{
+    const boxId = {sensor:'sensorOpts',controller:'controllerOpts',actuator:'actuatorOpts'}[kind];
+    const box = $(boxId);
+    if(!box) return;
+    box.innerHTML = BUILDER_OPTS[kind].map(o =>
+      `<button class="part-opt ${builderState[kind]===o.id?'selected':''}" data-kind="${kind}" data-val="${o.id}">${TN(o.label)}</button>`
+    ).join('');
+  });
+  const svgBox = $('builderSvg');
+  if(svgBox) svgBox.innerHTML = `<div style="text-align:center">${robotSVG(builderState.controller==='none'?'confused':'idle', ROBOT_COLORS[state.avatar]||'#3b82f6', 180)}</div>`;
+  document.querySelectorAll('[data-kind]').forEach(b => {
+    b.onclick = ()=>{
+      SFX.click();
+      builderState[b.getAttribute('data-kind')] = b.getAttribute('data-val');
+      save();
+      renderBuilder();
+    };
+  });
+  const caps = [];
+  const s = builderState.sensor, c = builderState.controller, a = builderState.actuator;
+  if(c === 'none') caps.push({ok:false, en:'⚠️ No controller — cannot think!', ar:'⚠️ لا متحكم — لا يمكنه التفكير!'});
+  if(a === 'none') caps.push({ok:false, en:'⚠️ No actuators — cannot move.', ar:'⚠️ لا مشغلات — لا يمكنه الحركة.'});
+  if(s === 'none' && c !== 'none') caps.push({ok:true, en:'✓ Can move (but blind).', ar:'✓ يستطيع الحركة (لكنه أعمى).'});
+  if(s === 'touch') caps.push({ok:true, en:'✓ Detect walls on contact.', ar:'✓ كشف الجدران عند اللمس.'});
+  if(s === 'distance') caps.push({ok:true, en:'✓ Measure distance ahead.', ar:'✓ قياس المسافة للأمام.'});
+  if(s === 'light') caps.push({ok:true, en:'✓ Detect bright tiles.', ar:'✓ كشف البلاطات المضيئة.'});
+  if(a === 'wheels') caps.push({ok:true, en:'✓ Drive forward and turn.', ar:'✓ قيادة للأمام والاستدارة.'});
+  if(a === 'arm') caps.push({ok:true, en:'✓ Reach and grab.', ar:'✓ الوصول والإمساك.'});
+  if(c === 'advanced' && s !== 'none' && a !== 'none') caps.push({ok:true, en:'⭐ Full robot — ready for all missions!', ar:'⭐ روبوت كامل — جاهز لكل المهام!'});
+  const capBox = $('capabilityBox');
+  if(capBox) capBox.innerHTML = `<h4>${state.lang==='ar'?'القدرات':'Capabilities'}</h4>` +
+    caps.map(cap => `<div class="${cap.ok?'cap-ok':'cap-no'}" style="margin-bottom:4px">${state.lang==='ar'?cap.ar:cap.en}</div>`).join('');
+}
+
+function isLevelUnlocked(id){
+  if(id === 1) return true;
+  const prev = state.levels[id-1];
+  return !!(prev && prev.completed);
+}
+function renderWorlds(){
+  const box = $('worldsBox');
+  if(!box) return;
+  const worlds = {1:'world1',2:'world2',3:'world3'};
+  const subs = {1:'world1Sub',2:'world2Sub',3:'world3Sub'};
+  const icons = {1:'🚀',2:'📡',3:'🔄'};
+  let html = '';
+  for(const w of [1,2,3]){
+    html += `<div class="world-section">
+      <div class="world-title">
+        <span class="wt-badge">${icons[w]}</span>
+        <div style="flex:1"><div class="wt-name">${T(worlds[w])}</div><div class="wt-sub">${T(subs[w])}</div></div>
+      </div>
+      <div class="levels-grid">`;
+    LEVELS.filter(l=>l.w===w).forEach(l=>{
+      const unlocked = isLevelUnlocked(l.id);
+      const stars = (state.levels[l.id] && state.levels[l.id].stars) || 0;
+      const starsHtml = `★`.repeat(stars) + `<span class="off">${'★'.repeat(3-stars)}</span>`;
+      html += `<button class="level-tile ${unlocked?'':'locked'}" ${unlocked?'':'disabled'} data-level="${l.id}">
+        <div class="lt-num">L${l.id}</div>
+        <div class="lt-name">${TN(l.name)}</div>
+        ${unlocked ? `<div class="lt-stars">${starsHtml}</div>` : `<div class="lt-lock">🔒</div>`}
+      </button>`;
+    });
+    html += `</div></div>`;
+  }
+  box.innerHTML = html;
+  box.querySelectorAll('[data-level]').forEach(b => {
+    b.onclick = ()=>{
+      SFX.click();
+      startLevel(parseInt(b.getAttribute('data-level'), 10));
+    };
+  });
+}
+
+const BLOCK_DEFS = {
+  forward:  {cat:'action', label:'blockForward', icon:'⬆'},
+  turnL:    {cat:'action', label:'blockTurnL', icon:'↰'},
+  turnR:    {cat:'action', label:'blockTurnR', icon:'↱'},
+  beep:     {cat:'action', label:'blockBeep', icon:'🔔'},
+  ifTouch:  {cat:'logic',  label:'blockIfTouch', icon:'✋'},
+  ifLight:  {cat:'logic',  label:'blockIfLight', icon:'💡'},
+  ifDist:   {cat:'logic',  label:'blockIfDist', icon:'📡'},
+  repeat:   {cat:'control',label:'blockRepeat', icon:'🔁', count:3}
+};
+
+function newBlock(type){
+  if(type === 'ifTouch') return {type:'if', sensor:'touch', child:{type:'forward'}};
+  if(type === 'ifLight') return {type:'if', sensor:'light', child:{type:'forward'}};
+  if(type === 'ifDist') return {type:'if', sensor:'dist', child:{type:'forward'}};
+  if(type === 'repeat') return {type:'repeat', count:3, child:{type:'forward'}};
+  return {type};
+}
+
+function blockLabel(step){
+  if(step.type === 'if'){
+    const key = {touch:'blockIfTouch', light:'blockIfLight', dist:'blockIfDist'}[step.sensor];
+    return T(key) + ' → ' + blockLabel(step.child);
+  }
+  if(step.type === 'repeat') return T('blockRepeatBase') + ' ' + step.count + '× → ' + blockLabel(step.child);
+  return T(BLOCK_DEFS[step.type].label);
+}
+function blockCat(step){
+  if(step.type === 'if') return 'logic';
+  if(step.type === 'repeat') return 'control';
+  return BLOCK_DEFS[step.type].cat;
+}
+function blockIcon(step){
+  if(step.type === 'if') return '❓';
+  if(step.type === 'repeat') return '🔁';
+  return BLOCK_DEFS[step.type].icon;
+}
+
+function execute(program, level){
+  const trace = [];
+  const robot = {r: level.start.r, c: level.start.c, d: level.start.d};
+  let guard = 0;
+  // الاتجاهات: 0 = شمال (أعلى)، 1 = شرق (يمين)، 2 = جنوب (أسفل)، 3 = غرب (يسار)
+  const dirDelta = [[-1,0],[0,1],[1,0],[0,-1]];
+  const isWall = (r,c) => {
+    if(r<0 || r>=level.grid || c<0 || c>=level.grid) return true;
+    return level.walls.some(w => w.r === r && w.c === c);
+  };
+  const readSensor = (name) => {
+    if(name === 'touch'){
+      const [dr,dc] = dirDelta[robot.d];
+      return isWall(robot.r + dr, robot.c + dc) ? 1 : 0;
+    }
+    if(name === 'dist'){
+      const [dr,dc] = dirDelta[robot.d];
+      let d = 0, r = robot.r, c = robot.c;
+      while(true){
+        r += dr; c += dc;
+        if(isWall(r,c)) break;
+        d++;
+      }
+      return d;
+    }
+    if(name === 'light'){
+      return level.lights && level.lights.some(l => l.r === robot.r && l.c === robot.c) ? 1 : 0;
+    }
+    return 0;
+  };
+  function step(s, progIdx){
+    if(++guard > 500) return false;
+    if(s.type === 'forward'){
+      const [dr,dc] = dirDelta[robot.d];
+      const nr = robot.r + dr, nc = robot.c + dc;
+      if(isWall(nr,nc)){
+        trace.push({type:'bump', robot:{...robot}, progIdx});
+        return false;
+      }
+      robot.r = nr; robot.c = nc;
+      trace.push({type:'move', robot:{...robot}, progIdx});
+      return true;
+    }
+    if(s.type === 'turnL'){
+      robot.d = (robot.d + 3) % 4;
+      trace.push({type:'turn', robot:{...robot}, progIdx});
+      return true;
+    }
+    if(s.type === 'turnR'){
+      robot.d = (robot.d + 1) % 4;
+      trace.push({type:'turn', robot:{...robot}, progIdx});
+      return true;
+    }
+    if(s.type === 'beep'){
+      trace.push({type:'beep', robot:{...robot}, progIdx});
+      return true;
+    }
+    if(s.type === 'if'){
+      const reading = readSensor(s.sensor);
+      const cond = s.sensor === 'dist' ? reading < 2 : reading > 0;
+      trace.push({type:'if', robot:{...robot}, sensor:s.sensor, reading, result:cond, progIdx});
+      if(cond && s.child) return step(s.child, progIdx);
+      return true;
+    }
+    if(s.type === 'repeat'){
+      for(let i=0;i<s.count;i++){
+        if(!step(s.child, progIdx)) return false;
+        if(robot.r === level.goal.r && robot.c === level.goal.c) return true;
+      }
+      return true;
+    }
+    return true;
+  }
+  for(let idx = 0; idx < program.length; idx++){
+    const s = program[idx];
+    if(!step(s, idx)) break;
+    if(robot.r === level.goal.r && robot.c === level.goal.c) break;
+  }
+  return {trace, finalRobot: robot};
+}
+
+function startLevel(id){
+  const level = LEVELS.find(l => l.id === id);
+  if(!level) return;
+  state.currentLevel = level;
+  state.program = level.debug ? parseBroken(level.broken) : [];
+  state.trace = [];
+  state.traceIdx = 0;
+  state.robot = {r: level.start.r, c: level.start.c, d: level.start.d};
+  state.running = false;
+  state.predictDone = false;
+  const rf = $('robotFloat');
+  if(rf) delete rf._angle;
+  goTo('play');
+  updateMascot('idle');
+}
+function parseBroken(broken){
+  const arr = TA(broken) || [];
+  return arr.map(t => {
+    if(t === 'repeat2') return {type:'repeat', count:2, child:{type:'forward'}};
+    if(t === 'repeat3') return {type:'repeat', count:3, child:{type:'forward'}};
+    return {type:t};
+  });
+}
+
+function renderPlay(){
+  const l = state.currentLevel;
+  if(!l) return;
+  state.running = false;
+  $('runBtn').disabled = false;
+  $('stepBtn').disabled = false;
+
+  $('playName').textContent = `L${l.id} · ${TN(l.name)}`;
+  const objArr = l.obj[state.lang] || l.obj.en;
+  $('playStory').textContent = TN(l.name) + ' — ' + (objArr && objArr[0] ? objArr[0] : '');
+
+  const stars = (state.levels[l.id] && state.levels[l.id].stars) || 0;
+  $('playStars').innerHTML = '★'.repeat(stars) + `<span class="off">${'★'.repeat(3-stars)}</span>`;
+
+  $('objHeading').textContent = T('learningObjectives');
+  $('objList').innerHTML = objArr.map(o => `<li>${o}</li>`).join('');
+  $('objTags').innerHTML = `<span class="obj-tag">${T('tagsCSTA')}</span><span class="obj-tag">${T('tagsISTE')}</span>`;
+
+  const allowedBlocks = l.blocks.filter(b => {
+    if(b === 'ifLight') return builderState.sensor === 'light';
+    if(b === 'ifDist') return builderState.sensor === 'distance';
+    if(b === 'ifTouch') return builderState.sensor === 'touch';
+    return true;
+  });
+  $('palette').innerHTML = allowedBlocks.map(b => {
+    const def = BLOCK_DEFS[b];
+    const cat = b.startsWith('if') ? 'logic' : (b === 'repeat' ? 'control' : 'action');
+    return `<button class="pal-block" data-cat="${cat}" data-add="${b}" draggable="true">${def.icon} ${T(def.label)}</button>`;
+  }).join('');
+  const hardwareNotice = $('hardwareNotice');
+  if(hardwareNotice){
+    if(l.requiredSensor && builderState.sensor !== l.requiredSensor){
+      const sensorName = T(l.requiredSensor === 'light' ? 'sensorLightName' : 'sensorDistanceName');
+      const currentName = T(builderState.sensor === 'light' ? 'sensorLightName' : builderState.sensor === 'distance' ? 'sensorDistanceName' : 'sensorTouchName');
+      hardwareNotice.hidden = false;
+      hardwareNotice.classList.add('warning');
+      hardwareNotice.innerHTML = `${T('sensorNotice').replace('{sensor}', sensorName).replace('{current}', currentName)} <button class="btn btn-ghost btn-sm" data-go="builder" style="margin-inline-start:8px">${T('builderTitle')}</button>`;
+    } else {
+      hardwareNotice.hidden = true;
+      hardwareNotice.classList.remove('warning');
+      hardwareNotice.textContent = '';
+    }
+  }
+  document.querySelectorAll('#palette [data-add]').forEach(b => {
+    b.onclick = ()=>{
+      SFX.click();
+      state.program.push(newBlock(b.getAttribute('data-add')));
+      renderProgram();
+    };
+    b.ondragstart = (e)=>{
+      e.dataTransfer.setData('text/plain', b.getAttribute('data-add'));
+      e.dataTransfer.effectAllowed = 'copy';
+    };
+  });
+  const pbox = $('programBox');
+  pbox.ondragover = (e)=>{ e.preventDefault(); pbox.classList.add('drag-over'); };
+  pbox.ondragleave = ()=> pbox.classList.remove('drag-over');
+  pbox.ondrop = (e)=>{
+    e.preventDefault();
+    pbox.classList.remove('drag-over');
+    const t = e.dataTransfer.getData('text/plain');
+    if(t && BLOCK_DEFS[t]){ state.program.push(newBlock(t)); renderProgram(); SFX.click(); }
+  };
+
+  buildGrid($('playGrid'), l);
+  const rf = $('robotFloat');
+  if(rf) delete rf._angle;
+  positionRobot(rf, $('playGrid'), state.robot.r, state.robot.c, state.robot.d, 'idle');
+  renderProgram();
+  $('worldStatus').textContent = '';
+  $('worldStatus').className = 'world-status';
+
+  $('runBtn').onclick = runProgram;
+  $('stepBtn').onclick = stepProgram;
+  $('clearBtn').onclick = ()=>{
+    state.program = [];
+    state.trace = [];
+    state.traceIdx = 0;
+    state.robot = {r: l.start.r, c: l.start.c, d: l.start.d};
+    if(rf) delete rf._angle;
+    positionRobot(rf, $('playGrid'), state.robot.r, state.robot.c, state.robot.d, 'idle');
+    renderProgram();
+    SFX.click();
+  };
+  $('hintBtn').onclick = showHint;
+  $('playBackBtn').onclick = ()=>{ SFX.click(); goTo('worlds'); };
+}
+
+function buildGrid(el, level){
+  if(!el) return;
+  const isPres = document.body.classList.contains('presentation');
+  const isSmall = window.innerWidth < 400;
+  const cellSize = isPres ? 58 : (isSmall ? 40 : 48);
+  el.style.gridTemplateColumns = `repeat(${level.grid}, ${cellSize}px)`;
+  el.style.gridTemplateRows = `repeat(${level.grid}, ${cellSize}px)`;
+  el.style.setProperty('--cell-size', cellSize + 'px');
+  el.innerHTML = '';
+  for(let r=0;r<level.grid;r++){
+    for(let c=0;c<level.grid;c++){
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.style.width = cellSize + 'px';
+      cell.style.height = cellSize + 'px';
+      if(level.walls.some(w => w.r === r && w.c === c)){ cell.classList.add('wall'); cell.textContent = '⬛'; }
+      if(level.goal.r === r && level.goal.c === c){ cell.classList.add('goal'); cell.textContent = '⭐'; }
+      if(level.lights && level.lights.some(l => l.r === r && l.c === c)) cell.classList.add('light');
+      cell.dataset.r = r; cell.dataset.c = c;
+      el.appendChild(cell);
+    }
+  }
+}
+
+function programBlockMarkup(step, idx, scope){
+  const childOptions = ['forward','turnL','turnR','beep'];
+  const config = (step.type === 'if' || step.type === 'repeat') ? `
+    <label class="pb-config">${T('childAction')}
+      <select data-child="${idx}" data-scope="${scope}">${childOptions.map(t => `<option value="${t}" ${(step.child && step.child.type===t)?'selected':''}>${T(BLOCK_DEFS[t].label)}</option>`).join('')}</select>
+    </label>` : '';
+  const count = step.type === 'repeat' ? `<label class="pb-config">${T('repeatCount')} <select data-count="${idx}" data-scope="${scope}">${[2,3,4].map(n=>`<option value="${n}" ${step.count===n?'selected':''}>${n}×</option>`).join('')}</select></label>` : '';
+  return `<span>${blockIcon(step)}</span><span class="pb-label">${blockLabel(step)}</span>${config}${count}
+    <div class="pb-actions">
+      <button type="button" data-move="up" data-index="${idx}" data-scope="${scope}" aria-label="${T('moveUp')}" title="${T('moveUp')}">↑</button>
+      <button type="button" data-move="down" data-index="${idx}" data-scope="${scope}" aria-label="${T('moveDown')}" title="${T('moveDown')}">↓</button>
+      <button type="button" data-remove="${idx}" data-scope="${scope}" aria-label="${T('removeBlock')}" title="${T('removeBlock')}">✕</button>
+    </div>`;
+}
+function wireProgramControls(box, scope){
+  const program = scope === 'sandbox' ? state.sandboxProgram : state.program;
+  const render = scope === 'sandbox' ? renderSandboxProgram : renderProgram;
+  box.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{
+    program.splice(parseInt(b.dataset.remove,10),1); state.trace=[]; state.traceIdx=0; render(); SFX.click();
+  });
+  box.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{
+    const i = parseInt(b.dataset.index,10), target = i + (b.dataset.move === 'up' ? -1 : 1);
+    if(target < 0 || target >= program.length) return;
+    [program[i],program[target]] = [program[target],program[i]];
+    state.trace=[]; state.traceIdx=0; render(); SFX.click();
+  });
+  box.querySelectorAll('[data-child]').forEach(sel=>sel.onchange=()=>{
+    const i=parseInt(sel.dataset.child,10); if(program[i] && program[i].child) program[i].child.type=sel.value;
+    state.trace=[]; state.traceIdx=0; render();
+  });
+  box.querySelectorAll('[data-count]').forEach(sel=>sel.onchange=()=>{
+    const i=parseInt(sel.dataset.count,10); if(program[i] && program[i].type==='repeat') program[i].count=parseInt(sel.value,10);
+    state.trace=[]; state.traceIdx=0; render();
+  });
+}
+function renderProgram(activeIdx){
+  const box = $('programBox');
+  if(!box) return;
+  if(state.program.length === 0){ box.innerHTML = `<div class="program-empty">${T('programEmpty')}</div>`; return; }
+  box.innerHTML = state.program.map((step,idx)=>`<div class="prog-block${activeIdx===idx?' active':''}" data-cat="${blockCat(step)}">${programBlockMarkup(step,idx,'main')}</div>`).join('');
+  wireProgramControls(box,'main');
+}
+
+function runProgram(){
+  if(state.running) return;
+  if(builderState.controller === 'none' || builderState.actuator === 'none'){ toast(T('noHardware')); return; }
+  if(state.currentLevel && state.currentLevel.requiredSensor && builderState.sensor !== state.currentLevel.requiredSensor){ toast(T('equipSensor')); goTo('builder'); return; }
+  if(state.program.length === 0){ toast(T('needBuild')); return; }
+  if(!state.predictDone){ showPrediction(); return; }
+  executeAndAnimate();
+}
+
+function showPrediction(){
+  const l = state.currentLevel;
+  const {finalRobot} = execute(state.program, l);
+  const correct = {r: finalRobot.r, c: finalRobot.c};
+  const candidates = [
+    correct,
+    {r: l.goal.r, c: l.goal.c},
+    {r: (correct.r + 1) % l.grid, c: correct.c},
+    {r: correct.r, c: (correct.c + 1) % l.grid}
+  ];
+  const seen = new Set();
+  const opts = [];
+  for(const c of candidates){
+    const k = c.r + ',' + c.c;
+    if(seen.has(k)) continue;
+    seen.add(k);
+    opts.push(c);
+    if(opts.length === 3) break;
+  }
+  const modal = document.createElement('div');
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:500;padding:20px';
+  modal.innerHTML = `<div style="background:var(--surface);border-radius:20px;padding:24px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+    <h3 style="color:var(--pri);margin-bottom:8px">${T('predictTitle')}</h3>
+    <p>${T('predictSub')}</p>
+    <div style="display:grid;grid-template-columns:repeat(${Math.min(opts.length,3)},1fr);gap:8px;margin:14px 0">
+      ${opts.map((o,i)=>`<button class="btn btn-ghost pred-opt" data-r="${o.r}" data-c="${o.c}" style="padding:10px">R${o.r+1}, C${o.c+1}</button>`).join('')}
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+      <button class="btn btn-ghost" id="predSkip">${T('predictSkip')}</button>
+    </div>
+  </div>`;
+  document.body.appendChild(modal);
+  modal.querySelector('#predSkip').onclick = ()=>{ modal.remove(); state.predictDone = true; executeAndAnimate(); };
+  modal.querySelectorAll('.pred-opt').forEach(b => {
+    b.onclick = ()=>{
+      const r = parseInt(b.dataset.r, 10), c = parseInt(b.dataset.c, 10);
+      if(r === correct.r && c === correct.c){
+        state.xp += 5; save();
+        toast(T('predictRight')); SFX.ok();
+      } else {
+        toast(T('predictWrong')); SFX.fail();
+      }
+      state.predictDone = true;
+      modal.remove();
+      executeAndAnimate();
+    };
+  });
+}
+
+function executeAndAnimate(){
+  const l = state.currentLevel;
+  if(!l) return;
+  const {trace} = execute(state.program, l);
+  state.trace = trace;
+  state.traceIdx = 0;
+  state.running = true;
+  $('runBtn').disabled = true;
+  $('stepBtn').disabled = true;
+  $('worldStatus').textContent = '';
+  $('worldStatus').className = 'world-status';
+  state.robot = {r: l.start.r, c: l.start.c, d: l.start.d};
+  const rf = $('robotFloat');
+  if(rf) delete rf._angle;
+  positionRobot(rf, $('playGrid'), state.robot.r, state.robot.c, state.robot.d, 'thinking');
+  setTimeout(animateTrace, 300);
+}
+
+function showSensorFeedback(step, targetId){
+  if(!step || step.type !== 'if') return;
+  const sensorName = T(step.sensor === 'light' ? 'sensorLightName' : step.sensor === 'dist' ? 'sensorDistanceName' : 'sensorTouchName');
+  const reading = step.sensor === 'dist' ? `${step.reading} ${T(step.reading === 1 ? 'cellUnit' : 'cellsUnit')}` : (step.reading ? T('sensorOn') : T('sensorOff'));
+  const status = $(targetId);
+  if(status){
+    status.textContent = T('sensorReading').replace('{sensor}', sensorName).replace('{reading}', reading).replace('{result}', step.result ? T('conditionTrue') : T('conditionFalse'));
+    status.className = 'world-status';
+  }
+}
+
+function animateTrace(){
+  if(!$('play') || !$('play').classList.contains('active')){
+    state.running = false;
+    return;
+  }
+  const l = state.currentLevel;
+  if(!l) return;
+  if(state.traceIdx >= state.trace.length){
+    state.running = false;
+    $('runBtn').disabled = false;
+    $('stepBtn').disabled = false;
+    renderProgram(-1);
+    checkLevelComplete(l);
+    return;
+  }
+  const step = state.trace[state.traceIdx];
+  state.robot = Object.assign({}, step.robot);
+  renderProgram(step.progIdx);
+  showSensorFeedback(step, 'worldStatus');
+  positionRobot($('robotFloat'), $('playGrid'), state.robot.r, state.robot.c, state.robot.d,
+    step.type === 'bump' ? 'confused' : (step.type === 'if' ? 'thinking' : 'happy'));
+  if(step.type === 'bump'){
+    SFX.bump();
+    const rf = $('robotFloat');
+    rf.classList.add('bump');
+    setTimeout(()=>rf.classList.remove('bump'), 400);
+  } else if(step.type === 'turn'){
+    SFX.turn();
+  } else if(step.type === 'beep'){
+    SFX.click();
+  } else {
+    SFX.move();
+  }
+  state.traceIdx++;
+  setTimeout(animateTrace, 420);
+}
+
+function stepProgram(){
+  if(builderState.controller === 'none' || builderState.actuator === 'none'){ toast(T('noHardware')); return; }
+  if(state.currentLevel && state.currentLevel.requiredSensor && builderState.sensor !== state.currentLevel.requiredSensor){ toast(T('equipSensor')); goTo('builder'); return; }
+  if(state.program.length === 0){ toast(T('needBuild')); return; }
+  const l = state.currentLevel;
+  if(!l) return;
+  const rf = $('robotFloat');
+  if(!state.trace.length || state.traceIdx >= state.trace.length){
+    const {trace} = execute(state.program, l);
+    state.trace = trace;
+    state.traceIdx = 0;
+    state.robot = {r: l.start.r, c: l.start.c, d: l.start.d};
+    if(rf) delete rf._angle;
+    positionRobot(rf, $('playGrid'), state.robot.r, state.robot.c, state.robot.d, 'idle');
+  }
+  if(state.traceIdx >= state.trace.length) return;
+  const step = state.trace[state.traceIdx];
+  state.robot = Object.assign({}, step.robot);
+  renderProgram(step.progIdx);
+  showSensorFeedback(step, 'worldStatus');
+  positionRobot(rf, $('playGrid'), state.robot.r, state.robot.c, state.robot.d,
+    step.type === 'bump' ? 'confused' : 'happy');
+  if(step.type === 'bump') SFX.bump();
+  else if(step.type === 'turn') SFX.turn();
+  else SFX.move();
+  state.traceIdx++;
+  if(state.traceIdx >= state.trace.length){
+    renderProgram(-1);
+    checkLevelComplete(l);
+  }
+}
+
+function containsBlock(program, type){
+  const sensorForBlock = {ifTouch:'touch', ifLight:'light', ifDist:'dist'};
+  return (program || []).some(step => {
+    const direct = sensorForBlock[type]
+      ? (step.type === 'if' && step.sensor === sensorForBlock[type])
+      : step.type === type;
+    return direct || (step.child && containsBlock([step.child], type));
+  });
+}
+function checkLevelComplete(l){
+  const robot = state.robot;
+  if(robot.r === l.goal.r && robot.c === l.goal.c){
+    const missing = (l.requiredBlocks || []).filter(type => !containsBlock(state.program,type));
+    if(missing.length){
+      const concept = missing.map(type => T(BLOCK_DEFS[type].label)).join(', ');
+      $('worldStatus').textContent = '⚠️ ' + T('missingConcept').replace('{concept}', concept);
+      $('worldStatus').className = 'world-status bad';
+      SFX.fail();
+      return;
+    }
+    const blockCount = state.program.length;
+    let stars = 1;
+    if(blockCount <= l.stars[0]) stars = 3;
+    else if(blockCount <= l.stars[1]) stars = 2;
+    const prev = state.levels[l.id] || {stars:0};
+    const improved = stars > prev.stars;
+    state.levels[l.id] = {completed:true, stars: Math.max(stars, prev.stars)};
+    if(improved){
+      const mult = state.difficulty === 'easy' ? 0.5 : (state.difficulty === 'challenge' ? 1.5 : 1);
+      state.xp += Math.round(stars * 10 * mult);
+    }
+    save();
+    checkBadges();
+    $('worldStatus').textContent = T('levelComplete') + ' ' + T('starsEarned').replace('{n}', stars);
+    $('worldStatus').className = 'world-status ok';
+    $('playStars').innerHTML = '★'.repeat(state.levels[l.id].stars) + `<span class="off">${'★'.repeat(3-state.levels[l.id].stars)}</span>`;
+    SFX.win();
+    setTimeout(()=>{ goTo('worlds'); }, 1800);
+  } else {
+    $('worldStatus').textContent = '🤔 ' + T('wrong');
+    $('worldStatus').className = 'world-status bad';
+    SFX.fail();
+  }
+}
+
+function showHint(){
+  const l = state.currentLevel;
+  if(!l) return;
+  if(!state.hintUseByLevel) state.hintUseByLevel = {};
+  const idx = state.hintUseByLevel[l.id] || 0;
+  const hints = TA(l.hints);
+  if(idx >= hints.length){ toast(T('noMoreHints')); return; }
+  state.hintUseByLevel[l.id] = idx + 1;
+  state.hintsUsed = Object.values(state.hintUseByLevel).reduce((sum,n)=>sum + (Number(n)||0),0);
+  save();
+  toast('💡 ' + hints[idx]);
+  SFX.click();
+}
+
+/* ============================================================
+   SANDBOX — مع دعم كامل لدوران والتفاف الروبوت
+   ============================================================ */
+function initSandbox(){
+  state.sandboxRobot = {r: SANDBOX_LEVEL.start.r, c: SANDBOX_LEVEL.start.c, d: SANDBOX_LEVEL.start.d};
+  state.sandboxTrace = [];
+  state.sandboxTraceIdx = 0;
+  state.sandboxRunning = false;
+  if(!Array.isArray(state.sandboxProgram)) state.sandboxProgram = [];
+
+  buildGrid($('sandboxGrid'), SANDBOX_LEVEL);
+  const srf = $('sandboxRobot');
+  if(srf) delete srf._angle;
+  positionRobot(srf, $('sandboxGrid'), state.sandboxRobot.r, state.sandboxRobot.c, state.sandboxRobot.d, 'idle');
+
+  const pal = $('sandboxPalette');
+  if(pal){
+    pal.innerHTML = Object.keys(BLOCK_DEFS).map(b => {
+      const def = BLOCK_DEFS[b];
+      const cat = b.startsWith('if') ? 'logic' : (b === 'repeat' ? 'control' : 'action');
+      return `<button class="pal-block" data-cat="${cat}" data-sadd="${b}">${def.icon} ${T(def.label)}</button>`;
+    }).join('');
+    pal.querySelectorAll('[data-sadd]').forEach(b => {
+      b.onclick = ()=>{
+        SFX.click();
+        state.sandboxProgram.push(newBlock(b.getAttribute('data-sadd')));
+        renderSandboxProgram();
+      };
+    });
+  }
+
+  renderSandboxProgram();
+
+  const runBtn = $('sandboxRun');
+  if(runBtn) runBtn.onclick = sandboxRun;
+  const clearBtn = $('sandboxClear');
+  if(clearBtn) clearBtn.onclick = ()=>{
+    state.sandboxProgram = [];
+    state.sandboxRobot = {r: SANDBOX_LEVEL.start.r, c: SANDBOX_LEVEL.start.c, d: SANDBOX_LEVEL.start.d};
+    state.sandboxTrace = [];
+    state.sandboxTraceIdx = 0;
+    state.sandboxRunning = false;
+    renderSandboxProgram();
+    const srf2 = $('sandboxRobot');
+    if(srf2) delete srf2._angle;
+    positionRobot(srf2, $('sandboxGrid'), state.sandboxRobot.r, state.sandboxRobot.c, state.sandboxRobot.d, 'idle');
+    const st = $('sandboxStatus');
+    if(st){ st.textContent = ''; st.className = 'world-status'; }
+    SFX.click();
+  };
+
+  const st = $('sandboxStatus');
+  if(st){ st.textContent = ''; st.className = 'world-status'; }
+}
+
+function renderSandboxProgram(activeIdx){
+  const box = $('sandboxProgram');
+  if(!box) return;
+  if(!state.sandboxProgram || state.sandboxProgram.length === 0){ box.innerHTML = `<div class="program-empty">${T('programEmpty')}</div>`; return; }
+  box.innerHTML = state.sandboxProgram.map((step,idx)=>`<div class="prog-block${activeIdx===idx?' active':''}" data-cat="${blockCat(step)}">${programBlockMarkup(step,idx,'sandbox')}</div>`).join('');
+  wireProgramControls(box,'sandbox');
+}
+
+function sandboxRun(){
+  if(state.sandboxRunning) return;
+  if(!state.sandboxProgram || state.sandboxProgram.length === 0){
+    toast(T('needBuild'));
+    return;
+  }
+  state.sandboxRobot = {r: SANDBOX_LEVEL.start.r, c: SANDBOX_LEVEL.start.c, d: SANDBOX_LEVEL.start.d};
+  const {trace} = execute(state.sandboxProgram, SANDBOX_LEVEL);
+  state.sandboxTrace = trace;
+  state.sandboxTraceIdx = 0;
+  state.sandboxRunning = true;
+
+  const st = $('sandboxStatus');
+  if(st){ st.textContent = ''; st.className = 'world-status'; }
+
+  const srf = $('sandboxRobot');
+  if(srf) delete srf._angle;
+  positionRobot(srf, $('sandboxGrid'), state.sandboxRobot.r, state.sandboxRobot.c, state.sandboxRobot.d, 'thinking');
+  setTimeout(sandboxAnimate, 300);
+}
+
+function sandboxAnimate(){
+  if(!$('sandbox') || !$('sandbox').classList.contains('active')){
+    state.sandboxRunning = false;
+    return;
+  }
+
+  if(state.sandboxTraceIdx >= state.sandboxTrace.length){
+    state.sandboxRunning = false;
+    renderSandboxProgram(-1);
+    const st = $('sandboxStatus');
+    if(st){
+      if(state.sandboxRobot.r === SANDBOX_LEVEL.goal.r && state.sandboxRobot.c === SANDBOX_LEVEL.goal.c){
+        st.textContent = '🎉 ' + T('levelComplete');
+        st.className = 'world-status ok';
+        SFX.win();
+      } else {
+        st.textContent = T('sandboxEnd').replace('{r}', state.sandboxRobot.r+1).replace('{c}', state.sandboxRobot.c+1);
+        st.className = 'world-status';
+      }
+    }
+    positionRobot($('sandboxRobot'), $('sandboxGrid'), state.sandboxRobot.r, state.sandboxRobot.c, state.sandboxRobot.d,
+      state.sandboxRobot.r === SANDBOX_LEVEL.goal.r && state.sandboxRobot.c === SANDBOX_LEVEL.goal.c ? 'happy' : 'idle');
+    return;
+  }
+
+  const step = state.sandboxTrace[state.sandboxTraceIdx];
+  state.sandboxRobot = Object.assign({}, step.robot);
+  renderSandboxProgram(step.progIdx);
+  showSensorFeedback(step, 'sandboxStatus');
+  const expr = step.type === 'bump' ? 'confused' : 'happy';
+  positionRobot($('sandboxRobot'), $('sandboxGrid'), state.sandboxRobot.r, state.sandboxRobot.c, state.sandboxRobot.d, expr);
+
+  if(step.type === 'bump'){
+    SFX.bump();
+    const rf = $('sandboxRobot');
+    if(rf){
+      rf.classList.add('bump');
+      setTimeout(()=>rf.classList.remove('bump'), 400);
+    }
+  } else if(step.type === 'turn'){
+    SFX.turn();
+  } else if(step.type === 'beep'){
+    SFX.click();
+  } else {
+    SFX.move();
+  }
+
+  state.sandboxTraceIdx++;
+  setTimeout(sandboxAnimate, 420);
+}
+
+function renderSettings(){
+  $('nicknameInput').value = state.nickname;
+  $('xpVal').textContent = state.xp;
+  $('setXPsub').textContent = state.nickname ? state.nickname : 'Set a nickname above';
+  const colors = ['blue','green','orange','purple','pink'];
+  $('avatarRow').innerHTML = colors.map(c =>
+    `<button class="avatar-opt ${state.avatar===c?'active':''}" data-av="${c}" style="background:${ROBOT_COLORS[c]}">${c[0].toUpperCase()}</button>`
+  ).join('');
+  $('avatarRow').querySelectorAll('[data-av]').forEach(b => {
+    b.onclick = ()=>{ state.avatar = b.getAttribute('data-av'); save(); renderSettings(); updateMascot('idle'); SFX.click(); };
+  });
+  document.querySelectorAll('#diffToggle button').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-diff') === state.difficulty);
+    b.onclick = ()=>{ state.difficulty = b.getAttribute('data-diff'); save(); renderSettings(); SFX.click(); };
+  });
+  document.querySelectorAll('#presToggle button').forEach(b => {
+    b.classList.toggle('active', (b.getAttribute('data-pres') === 'on') === state.presentation);
+    b.onclick = ()=>{
+      state.presentation = b.getAttribute('data-pres') === 'on';
+      document.body.classList.toggle('presentation', state.presentation);
+      save();
+      renderSettings();
+      toast(state.presentation ? T('presOn') : T('presOff'));
+      SFX.click();
+    };
+  });
+  const allBadges = ['badgeFirstSteps','badgeSensor','badgeLoop','badgeDebug','badgeWorld','badgePerfect'];
+  $('badgeRow').innerHTML = allBadges.map(b =>
+    `<span class="badge ${state.badges[b]?'earned':''}">${T(b)}</span>`
+  ).join('');
+  $('resetProgressBtn').onclick = ()=>{
+    if(confirm(T('resetConfirm'))){
+      state.levels = {}; state.xp = 0; state.hintsUsed = 0; state.hintUseByLevel = {}; state.badges = {};
+      save(); renderSettings(); SFX.click();
+    }
+  };
+  $('nicknameInput').oninput = (e)=>{ state.nickname = e.target.value.slice(0,20); save(); };
+}
+
+const TEACHER_PIN = '4826';
+function printSection(mode){
+  const className = 'print-' + mode;
+  const cleanup = ()=>{ document.body.classList.remove(className); window.removeEventListener('afterprint', cleanup); };
+  window.addEventListener('afterprint', cleanup);
+  document.body.classList.add(className);
+  window.print();
+}
+function renderTeacher(){
+  if(!state.teacherUnlocked){
+    $('teacherLock').style.display = '';
+    $('teacherDash').style.display = 'none';
+    return;
+  }
+  $('teacherLock').style.display = 'none';
+  $('teacherDash').style.display = '';
+  const totalLevels = LEVELS.length;
+  const done = LEVELS.filter(l => state.levels[l.id] && state.levels[l.id].completed).length;
+  const stars = LEVELS.reduce((s,l) => s + ((state.levels[l.id] && state.levels[l.id].stars) || 0), 0);
+  $('teacherStats').innerHTML = `
+    <div class="stat-card"><div class="sc-val">${done}/${totalLevels}</div><div class="sc-label">${T('statLevels')}</div></div>
+    <div class="stat-card"><div class="sc-val">${stars}/${totalLevels*3}</div><div class="sc-label">${T('statStars')}</div></div>
+    <div class="stat-card"><div class="sc-val">${state.xp}</div><div class="sc-label">${T('statXP')}</div></div>
+    <div class="stat-card"><div class="sc-val">${state.hintsUsed}</div><div class="sc-label">${T('statHints')}</div></div>
+  `;
+  $('masteryMap').innerHTML = LEVELS.map(l => {
+    const st = state.levels[l.id];
+    const cls = st ? (st.completed ? 'done' : 'partial') : '';
+    return `<div class="mastery-cell ${cls}" title="L${l.id} ${TN(l.name)}">${l.id}</div>`;
+  }).join('');
+  $('reportTable').innerHTML = `<thead><tr><th>${T('reportLevel')}</th><th>${T('reportName')}</th><th>${T('reportStatus')}</th><th>${T('reportStars')}</th></tr></thead><tbody>` +
+    LEVELS.map(l => {
+      const st = state.levels[l.id] || {};
+      return `<tr><td>${l.id}</td><td>${TN(l.name)}</td><td>${st.completed?'✅ '+T('reportDone'):'— '+T('reportPending')}</td><td>${'★'.repeat(st.stars||0)}</td></tr>`;
+    }).join('') + `</tbody>`;
+  $('exportCsv').onclick = exportCsv;
+  $('printReport').onclick = ()=>printSection('report');
+}
+function exportCsv(){
+  const rows = [[T('reportLevel'),T('reportName'),T('reportStatus'),T('reportStars')]];
+  LEVELS.forEach(l => {
+    const st = state.levels[l.id] || {};
+    rows.push([l.id, TN(l.name), st.completed ? T('reportDone') : T('reportPending'), st.stars || 0]);
+  });
+  rows.push(['',T('reportTotalXP'), state.xp]);
+  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  try{
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'robotics-report.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 100);
+  }catch(e){}
+  SFX.click();
+}
+document.addEventListener('click', e => {
+  if(e.target.closest('#pinSubmit')){
+    const val = $('pinInput').value.trim();
+    if(val === TEACHER_PIN){
+      state.teacherUnlocked = true;
+      renderTeacher();
+      SFX.ok();
+    } else {
+      $('pinError').textContent = T('wrongPin');
+      SFX.fail();
+    }
+  }
+});
+
+function renderCert(){
+  $('certName').textContent = state.nickname || T('student');
+  try{
+    $('certDate').textContent = new Date().toLocaleDateString(state.lang === 'ar' ? 'ar-EG' : 'en-US', {year:'numeric', month:'long', day:'numeric'});
+  }catch(e){ $('certDate').textContent = new Date().toDateString(); }
+  const done = LEVELS.every(l => state.levels[l.id] && state.levels[l.id].completed);
+  const totalStars = LEVELS.reduce((sum,l) => sum + ((state.levels[l.id] && state.levels[l.id].stars) || 0), 0);
+  const avgStars = Math.round(totalStars / LEVELS.length);
+  $('certStars').textContent = '★'.repeat(Math.min(3, avgStars)) + '☆'.repeat(3 - Math.min(3, avgStars));
+  const doneCount = LEVELS.filter(l=>state.levels[l.id]&&state.levels[l.id].completed).length;
+  $('certBody').textContent = done ? T('certComplete') : T('certPartial').replace('{done}',doneCount);
+  $('printCert').textContent = T('certPrint');
+  $('printCert').disabled = !done;
+  $('printCert').title = done ? '' : T('certLocked');
+  let note = $('certLockNote');
+  if(!note){ note=document.createElement('p'); note.id='certLockNote'; note.className='center small'; $('certEl').after(note); }
+  note.textContent = done ? '' : T('certLocked');
+  $('printCert').onclick = ()=>{ if(done) printSection('cert'); else toast(T('certLocked')); };
+}
+
+function checkBadges(){
+  const completed = id => !!(state.levels[id] && state.levels[id].completed);
+  const allDone = LEVELS.every(l => completed(l.id));
+  const debugDone = [4,8,12].every(completed);
+  const sensorDone = [6,7].every(completed);
+  const loopDone = [9,12].some(completed);
+  const perfectDone = allDone && LEVELS.every(l => (state.levels[l.id].stars || 0) === 3);
+  const checks = {
+    badgeFirstSteps: completed(1), badgeSensor: sensorDone,
+    badgeLoop: loopDone, badgeDebug: debugDone,
+    badgeWorld: allDone, badgePerfect: perfectDone
+  };
+  let earned = [];
+  Object.entries(checks).forEach(([key,yes])=>{
+    if(yes && !state.badges[key]){ state.badges[key]=true; earned.push(key); }
+  });
+  if(earned.length){
+    save();
+    earned.forEach((key,i)=>setTimeout(()=>toast(T('toastNewBadge').replace('{b}',T(key))),450+i*900));
+  }
+}
+
+function init(){
+  setTheme(state.theme);
+  const sb = $('soundBtn');
+  if(sb) sb.textContent = state.sound ? '🔊' : '🔇';
+  document.body.classList.toggle('presentation', state.presentation);
+  setLang(state.lang);
+  updateMascot('idle');
+  renderTheory();
+  checkBadges();
+}
+init();
+
+let resizeTimer = null;
+window.addEventListener('resize', ()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(()=>{
+    if($('play').classList.contains('active') && state.currentLevel) renderPlay();
+    if($('sandbox').classList.contains('active')) initSandbox();
+  }, 250);
+});
+
+})();
+</script>
+</body>
+</html>
