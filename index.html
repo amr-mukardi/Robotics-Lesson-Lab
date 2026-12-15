@@ -232,19 +232,6 @@ p{color:var(--muted);font-size:clamp(.92rem,2.2vw,.98rem);margin-bottom:10px}
 .avatar-row{display:flex;gap:6px;flex-wrap:wrap}
 .avatar-opt{width:38px;height:38px;border-radius:50%;border:3px solid var(--border);cursor:pointer;transition:all .15s;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:1.2rem;padding:0;color:#fff;font-weight:900}
 .avatar-opt.active{border-color:var(--pri);transform:scale(1.1)}
-.teacher-lock{max-width:340px;margin:40px auto;text-align:center;background:var(--s2);border:2px solid var(--border);border-radius:18px;padding:24px}
-.teacher-lock input{margin:10px 0}
-.teacher-dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
-.stat-card{background:var(--s2);border:2px solid var(--border);border-radius:14px;padding:14px;text-align:center}
-.stat-card .sc-val{font-size:1.6rem;font-weight:800;color:var(--pri);line-height:1.1}
-.stat-card .sc-label{font-size:.75rem;color:var(--muted);margin-top:4px;font-weight:600}
-.mastery-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:4px}
-.mastery-cell{aspect-ratio:1;border-radius:6px;background:var(--s2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:var(--muted)}
-.mastery-cell.done{background:var(--ok);color:#fff;border-color:var(--ok)}
-.mastery-cell.partial{background:var(--sec);color:#fff;border-color:var(--sec)}
-.report-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:10px}
-.report-table th,.report-table td{padding:6px 8px;text-align:start;border-bottom:1px solid var(--border)}
-.report-table th{background:var(--s2);font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .cert{background:linear-gradient(135deg,#fff,#f8fafc);color:#1a2531;border:8px double #b8932f;border-radius:20px;padding:clamp(20px,5vw,44px);text-align:center;max-width:640px;margin:20px auto;box-shadow:0 12px 32px rgba(0,0,0,.12)}
 .cert h1{font-size:clamp(1.4rem,4vw,2rem);color:#1f5fbf;margin-bottom:6px}
 .cert .cert-sub{font-size:.85rem;color:#4a5b6d;text-transform:uppercase;letter-spacing:.1em;margin-bottom:20px}
@@ -318,11 +305,8 @@ body.presentation .pal-block{font-size:.9rem;padding:10px 14px;min-height:44px}
   .topbar,.credit,.btn,.top-actions,.play-controls,.prog-controls{display:none !important}
   .screen{display:none !important;max-height:none;overflow:visible;padding:0}
   body.print-cert #cert.screen{display:block !important}
-  body.print-report #teacher.screen{display:block !important}
-  body.print-report #teacherLock{display:none !important}
   .app{box-shadow:none;border-radius:0}
   .cert{border:6px double #b8932f;box-shadow:none;page-break-inside:avoid}
-  .report-table{font-size:.75rem}
 }
 @media(max-width:400px){
   .cell{width:40px;height:40px;font-size:1rem}
@@ -332,6 +316,16 @@ body.presentation .pal-block{font-size:.9rem;padding:10px 14px;min-height:44px}
   .top-actions{gap:4px}
   .icon-btn{font-size:.72rem;padding:6px 9px}
 }
+.quick-card .qc-label,.quick-card .qc-sub{display:block}
+.world-title{border-left:0;border-inline-start:4px solid var(--pri)}
+.app{height:100vh;height:100dvh;min-height:0}
+.screen{max-height:none;min-height:0}
+@media(min-width:1160px){.app{height:calc(100vh - 40px);height:calc(100dvh - 40px);min-height:0}.screen{max-height:none}}
+@media print{.toast{display:none!important}}
+@media print{.app{height:auto!important;overflow:visible!important}main,.screen{overflow:visible!important}}
+.cert-name{max-width:100%;overflow-wrap:anywhere;unicode-bidi:plaintext}
+[data-theme="light"]{color-scheme:light}
+[data-theme="dark"]{color-scheme:dark}
 </style>
 </head>
 <body data-project-version="3.0">
@@ -339,7 +333,7 @@ body.presentation .pal-block{font-size:.9rem;padding:10px 14px;min-height:44px}
   <header class="topbar">
     <button class="brand" id="brandBtn" aria-label="Home">
       <span class="brand-icon" aria-hidden="true">🤖</span>
-      <span id="brandName">Robotics Academy</span>
+      <span id="brandName">Robotics Lesson Lab</span>
     </button>
     <div class="top-actions">
       <button class="icon-btn" id="listenBtn" title="Read aloud">🔈 <span id="listenTxt">Listen</span></button>
@@ -354,7 +348,7 @@ body.presentation .pal-block{font-size:.9rem;padding:10px 14px;min-height:44px}
     <section id="home" class="screen active">
       <div class="hero">
         <div id="mascotHero" class="hero-svg"></div>
-        <h1 id="homeTitle">Robotics Academy</h1>
+        <h1 id="homeTitle">Robotics Lesson Lab</h1>
         <p id="homeSub">Help Bolt explore the world of robotics. Discover how robots sense, decide and act — then write code, test ideas and solve challenges.</p>
         <div class="actions">
           <button class="btn btn-primary btn-lg" id="startBtn">🚀 Start Mission</button>
@@ -396,8 +390,8 @@ body.presentation .pal-block{font-size:.9rem;padding:10px 14px;min-height:44px}
       <h3 id="keyConcepts" style="text-align:center">Key Concepts</h3>
       <div class="glossary" id="glossaryBox"></div>
       <div class="actions">
-        <button class="btn btn-ghost" data-go="home">← Back</button>
-        <button class="btn btn-primary" data-go="theory">Lesson Overview →</button>
+        <button class="btn btn-ghost" data-go="home" data-tk="navBack">← Back</button>
+        <button class="btn btn-primary" data-go="theory" data-tk="navNext">Lesson Overview →</button>
       </div>
     </section>
 
@@ -414,8 +408,8 @@ body.presentation .pal-block{font-size:.9rem;padding:10px 14px;min-height:44px}
         </div>
       </div>
       <div class="actions">
-        <button class="btn btn-ghost" data-go="home">← Back</button>
-        <button class="btn btn-primary" data-go="worlds">Go to Missions →</button>
+        <button class="btn btn-ghost" data-go="home" data-tk="navBack">← Back</button>
+        <button class="btn btn-primary" data-go="worlds" data-tk="navMissions">Go to Missions →</button>
       </div>
     </section>
 
@@ -424,8 +418,9 @@ body.presentation .pal-block{font-size:.9rem;padding:10px 14px;min-height:44px}
       <p class="center small" id="worldsSub">Complete each level to unlock the next.</p>
       <div id="worldsBox"></div>
       <div class="actions">
-        <button class="btn btn-ghost" data-go="theory">← Lesson Overview</button>
-        <button class="btn btn-ghost" data-go="home">← Home</button>
+        <button class="btn btn-ghost" data-go="theory" data-tk="navLesson">← Lesson Overview</button>
+        <button class="btn btn-ghost" data-go="home" data-tk="navHome">← Home</button>
+        <button class="btn btn-primary" data-go="cert" data-tk="navCert">🏅 Certificate</button>
       </div>
     </section>
 
@@ -497,14 +492,14 @@ body.presentation .pal-block{font-size:.9rem;padding:10px 14px;min-height:44px}
           </div>
         </div>
       </div>
-      <div class="actions"><button class="btn btn-ghost" data-go="home">← Home</button></div>
+      <div class="actions"><button class="btn btn-ghost" data-go="home" data-tk="navHome">← Home</button></div>
     </section>
 
     <section id="settings" class="screen">
       <h2 id="settingsTitle">⚙️ Settings</h2>
-      <div class="setting-row legacy-setting">
-        <div><div class="sr-label" id="setNameLabel">Nickname</div><span class="sr-sub" id="setNameSub">Stored locally only</span></div>
-        <input class="input-text" id="nicknameInput" maxlength="20" placeholder="Your nickname">
+      <div class="setting-row">
+        <div><div class="sr-label" id="setNameLabel">Student name</div><span class="sr-sub" id="setNameSub">Shown on the certificate. Saved on this device only.</span></div>
+        <input class="input-text" id="nicknameInput" maxlength="40" dir="auto" aria-labelledby="setNameLabel" autocomplete="off" placeholder="Type your name">
       </div>
       <div class="setting-row">
         <div><div class="sr-label" id="setAvatarLabel">Avatar</div><span class="sr-sub" id="setAvatarSub">Pick a color</span></div>
@@ -534,49 +529,17 @@ body.presentation .pal-block{font-size:.9rem;padding:10px 14px;min-height:44px}
         <div class="badge-row" id="badgeRow"></div>
       </div>
       <div class="actions">
-        <button class="btn btn-ghost" data-go="home">← Back</button>
+        <button class="btn btn-ghost" data-go="home" data-tk="navBack">← Back</button>
         <button class="btn btn-ghost" id="resetProgressBtn">🔄 Reset Progress</button>
       </div>
     </section>
 
-    <section id="teacher" class="screen">
-      <h2 id="teacherTitle">🎓 Teacher Dashboard</h2>
-      <div id="teacherLock">
-        <div class="teacher-lock">
-          <div style="font-size:2rem;margin-bottom:8px">🔐</div>
-          <h3 id="pinTitle">Enter Teacher PIN</h3>
-          <p class="small" id="pinHint">Demo PIN: 4826 · Local prototype only</p>
-          <input type="password" class="input-text" id="pinInput" maxlength="8" placeholder="PIN" style="max-width:160px;text-align:center;font-size:1.2rem;letter-spacing:.3em">
-          <div style="margin-top:10px">
-            <button class="btn btn-primary" id="pinSubmit">Unlock</button>
-            <button class="btn btn-ghost" id="teacherCancel" data-go="home">Cancel</button>
-          </div>
-          <div id="pinError" class="small" style="color:var(--bad);margin-top:8px;min-height:1em"></div>
-        </div>
-      </div>
-      <div id="teacherDash" style="display:none">
-        <p class="center small" id="teacherLocalNote">Local demonstration only · data belongs to this browser · no class roster or cloud synchronization.</p>
-        <div class="teacher-dash" id="teacherStats"></div>
-        <div class="card">
-          <h3 id="masteryTitle">Concept Mastery Map</h3>
-          <div class="mastery-map" id="masteryMap"></div>
-        </div>
-        <div class="card">
-          <h3 id="detailedTitle">Detailed Progress</h3>
-          <div style="overflow-x:auto"><table class="report-table" id="reportTable"></table></div>
-        </div>
-        <div class="actions">
-          <button class="btn btn-primary" id="exportCsv">📥 Export CSV</button>
-          <button class="btn btn-ghost" id="printReport">🖨 Print</button>
-          <button class="btn btn-ghost" data-go="home">← Home</button>
-        </div>
-      </div>
-    </section>
+
 
     <section id="cert" class="screen">
       <div class="cert" id="certEl">
         <h1 id="certHeading">Certificate of Achievement</h1>
-        <div class="cert-sub" id="certSub">Robotics Academy</div>
+        <div class="cert-sub" id="certSub">Robotics Lesson Lab</div>
         <div id="certIntro" style="font-size:.9rem">This certificate is proudly presented to</div>
         <div class="cert-name" id="certName">Student</div>
         <div class="cert-body" id="certBody"></div>
@@ -589,7 +552,7 @@ body.presentation .pal-block{font-size:.9rem;padding:10px 14px;min-height:44px}
       </div>
       <div class="actions">
         <button class="btn btn-primary" id="printCert">🖨 Print Certificate</button>
-        <button class="btn btn-ghost" data-go="home">← Back</button>
+        <button class="btn btn-ghost" data-go="home" data-tk="navBack">← Back</button>
       </div>
     </section>
   </main>
@@ -609,10 +572,10 @@ const I18N = {
     listen:'Listen', sound:'Sound', theme:'Theme', lang:'العربية', settings:'Settings',
     homeTitle:'Robotics: Sense, Think & Act',
     homeSub:'Help Bolt explore the world of robotics. Discover how robots sense, decide and act — then write code, test ideas and solve challenges.',
-    startMission:'🚀 Explore the Lesson', aboutLesson:'🎯 Learning Goals & Key Terms',
+    startMission:'🚀 Explore the Lesson', noSensorName:'no', navCert:'🏅 Certificate', navBack:'← Back', navHome:'← Home', navLesson:'← Lesson Overview', navNext:'Lesson Overview →', navMissions:'Go to Missions →', nickHint:'Set a nickname above', aboutLesson:'🎯 Learning Goals & Key Terms',
     quickLesson:'Learning goals & key terms', quickLessonSub:'Know what you will learn', quickBuilder:'Build your robot', quickBuilderSub:'Explore its components',
     quickMissions:'Practice challenges', quickMissionsSub:'Code, test and debug', quickSandbox:'Free experiment', quickSandboxSub:'Try your own program',
-    
+
     theoryTitle:'Lesson: How Robots Work',
     theorySubtitle:"Explore the robot’s parts, experiment with sensors and learn how a program guides its actions.",
     theoryWhatIsTitle:'What is a robot?',
@@ -652,14 +615,14 @@ const I18N = {
     learningObjectives:'Learning Objectives',
     sandboxTitle:'🧪 Free Experiment', sandboxSub:'Try your own block program. Predict first, then run it and observe what happens.',
     settingsTitle:'⚙️ Settings',
-    nickname:'Nickname', nicknameSub:'Stored locally only',
+    nickname:'Student name', nicknameSub:'Shown on the certificate. Saved on this device only.',
     avatar:'Avatar', avatarSub:'Pick a color',
-    difficulty:'Difficulty', difficultySub:'Optional practice setting', diffEasy:'Easy', diffStandard:'Standard', diffChallenge:'Challenge', stateOff:'Off', stateOn:'On', nicknamePlaceholder:'Your nickname',
+    difficulty:'Difficulty', difficultySub:'Optional practice setting', diffEasy:'Easy', diffStandard:'Standard', diffChallenge:'Challenge', stateOff:'Off', stateOn:'On', nicknamePlaceholder:'Type your name',
     presentation:'Presentation Mode', presentationSub:'Larger UI',
     xpLabel:'Experience Points', badgesLabel:'Badges',
     resetProgress:'🔄 Reset Progress',
-    teacherTitle:'🎓 Teacher Dashboard', pinTitle:'Open Local Demo Report', pinHint:'Demo PIN: 4826 · Local prototype only',
-    unlock:'Unlock',
+
+
     certBodyText:'In recognition of successfully completing all robotics missions.',
     student:'Student',
     resetConfirm:'Reset all progress? This cannot be undone.',
@@ -674,10 +637,10 @@ const I18N = {
     blockForward:'Forward', blockTurnL:'Turn Left', blockTurnR:'Turn Right', blockBeep:'Beep',
     blockIfTouch:'If Touch', blockIfLight:'If Light Bright', blockIfDist:'If Distance < 2',
     blockRepeat:'Repeat 3×', blockRepeatBase:'Repeat',
-    wrongPin:'Incorrect PIN.',
-    statLevels:'Levels Done', statStars:'Stars', statXP:'Total XP', statHints:'Hints Used',
-    masteryTitle:'Mission Mastery Map', detailedTitle:'Detailed Progress', reportLevel:'Level', reportName:'Mission', reportStatus:'Status', reportStars:'Stars', reportDone:'Complete', reportPending:'Not started', reportTotalXP:'Total XP',
-    certHeading:'Certificate of Achievement', certSub:'Robotics Lesson Lab', certIntro:'This certificate is proudly presented to', certTeacher:'Learning Experience Designer', certAuthor:'Designed & Developed by AMR AL-MUKARDI', certPrint:'🖨 Print Certificate', pinPlaceholder:'Demo PIN', cancel:'Cancel',
+
+
+
+    certHeading:'Certificate of Achievement', certSub:'Robotics Lesson Lab', certIntro:'This certificate is proudly presented to', certTeacher:'Learning Experience Designer', certAuthor:'Designed & Developed by AMR AL-MUKARDI', certPrint:'🖨 Print Certificate', cancel:'Cancel',
     speakNoSupport:'Speech is not available in this browser.',
     labTitle:'🧪 Sensor Experiment Bench', labIntro:'Choose a sensor, change what it detects, then run the test. Watch how a reading changes the robot’s decision.',
     labTouch:'Touch sensor', labDistance:'Distance sensor', labLight:'Light sensor', labBlocked:'Obstacle touching the sensor', labClear:'No contact',
@@ -715,8 +678,7 @@ const I18N = {
     noHardware:'Your robot needs a controller and a movement actuator before it can run a mission.',
     certLocked:'Complete all 12 missions to unlock the completion certificate.',
     certPartial:'Progress so far: {done}/12 missions. This is a progress preview, not a completion award.',
-    certComplete:'All 12 missions completed. This certificate records completion of the Robotics Academy learning prototype.',
-    teacherLocalNote:'Local demonstration only · data belongs to this browser · no class roster or cloud synchronization.',
+    certComplete:'All 12 missions completed. This certificate records completion of the Robotics Lesson Lab learning experience.',
     sensorLightName:'Light', sensorDistanceName:'Distance', sensorTouchName:'Touch', sensorOn:'ON', sensorOff:'OFF', conditionTrue:'TRUE', conditionFalse:'FALSE', cellUnit:'cell', cellsUnit:'cells',
     blockChildForward:'Forward', blockChildTurnL:'Turn left', blockChildTurnR:'Turn right', blockChildBeep:'Beep',
     badgeFirstSteps:'First Steps', badgeSensor:'Sensor Explorer', badgeLoop:'Loop Master', badgeDebug:'Debugger', badgeWorld:'World Champion', badgePerfect:'Three-Star Master',
@@ -728,10 +690,10 @@ const I18N = {
     listen:'استماع', sound:'الصوت', theme:'المظهر', lang:'English', settings:'الإعدادات',
     homeTitle:'الروبوتات: استشعار وتفكير وتصرّف',
     homeSub:'رافق الروبوت بولت لاكتشاف عالم الروبوتات. تعرّف كيف يستشعر الروبوت ويفكر ويتصرف، ثم اكتب التعليمات واختبر أفكارك وحل التحديات.',
-    startMission:'🚀 استكشف الدرس', aboutLesson:'🎯 أهداف الدرس والمصطلحات',
+    startMission:'🚀 استكشف الدرس', noSensorName:'(لا يوجد)', navCert:'🏅 الشهادة', navBack:'→ رجوع', navHome:'→ الرئيسية', navLesson:'→ ملخص الدرس', navNext:'ملخص الدرس ←', navMissions:'انتقل إلى المهام ←', nickHint:'اكتب اسمًا مستعارًا أعلاه', aboutLesson:'🎯 أهداف الدرس والمصطلحات',
     quickLesson:'أهداف الدرس ومصطلحاته', quickLessonSub:'تعرّف ما الذي ستتعلمه', quickBuilder:'ابنِ روبوتك', quickBuilderSub:'تعرّف على مكوّناته',
     quickMissions:'تحديات تطبيقية', quickMissionsSub:'برمج واختبر وصحّح', quickSandbox:'تجربة حرة', quickSandboxSub:'جرّب برنامجك الخاص',
-    
+
     theoryTitle:'الدرس: كيف تعمل الروبوتات؟',
     theorySubtitle:'اكتشف مكوّنات الروبوت، وجرّب مستشعراته، وتعلّم كيف يوجّه البرنامج حركته.',
     theoryWhatIsTitle:'ما هو الروبوت؟',
@@ -771,14 +733,14 @@ const I18N = {
     learningObjectives:'أهداف التعلم',
     sandboxTitle:'🧪 تجربة حرة', sandboxSub:'اكتب برنامجك بالكتل. توقّع النتيجة أولًا، ثم شغّله ولاحظ ما يحدث.',
     settingsTitle:'⚙️ الإعدادات',
-    nickname:'الاسم المستعار', nicknameSub:'يُحفظ محليًا فقط',
+    nickname:'اسم الطالب', nicknameSub:'يظهر على الشهادة، ويُحفظ على هذا الجهاز فقط.',
     avatar:'الصورة الرمزية', avatarSub:'اختر لونًا',
     difficulty:'الصعوبة', difficultySub:'إعداد اختياري للتطبيق', diffEasy:'سهل', diffStandard:'اعتيادي', diffChallenge:'تحدٍّ', stateOff:'إيقاف', stateOn:'تشغيل', nicknamePlaceholder:'اكتب اسمك',
     presentation:'وضع العرض', presentationSub:'واجهة أكبر',
     xpLabel:'نقاط الخبرة', badgesLabel:'الشارات',
     resetProgress:'🔄 إعادة تعيين التقدم',
-    teacherTitle:'🎓 لوحة المعلم', pinTitle:'افتح تقرير العرض التجريبي', pinHint:'رمز العرض: 4826 · نموذج محلي فقط',
-    unlock:'فتح',
+
+
     certBodyText:'تقديرًا لإكمال جميع مهام الروبوتات بنجاح.',
     student:'الطالب',
     resetConfirm:'إعادة تعيين كل التقدم؟ لا يمكن التراجع.',
@@ -793,10 +755,10 @@ const I18N = {
     blockForward:'تقدّم', blockTurnL:'يسار', blockTurnR:'يمين', blockBeep:'صفير',
     blockIfTouch:'إذا لمس', blockIfLight:'إذا ضوء ساطع', blockIfDist:'إذا كانت المسافة أقل من ٢',
     blockRepeat:'كرّر ٣×', blockRepeatBase:'كرّر',
-    wrongPin:'رمز غير صحيح.',
-    statLevels:'مستويات منجزة', statStars:'النجوم', statXP:'مجموع الخبرة', statHints:'تلميحات مستخدمة',
-    masteryTitle:'خريطة إتقان المهام', detailedTitle:'تفاصيل التقدم', reportLevel:'المستوى', reportName:'المهمة', reportStatus:'الحالة', reportStars:'النجوم', reportDone:'مكتمل', reportPending:'لم يبدأ', reportTotalXP:'مجموع الخبرة',
-    certHeading:'شهادة إنجاز', certSub:'أكاديمية الروبوتات', certIntro:'تُمنح هذه الشهادة بكل فخر إلى', certTeacher:'مصمم التجربة التعليمية', certAuthor:'تصميم وتطوير عمرو المكردي', certPrint:'🖨 طباعة الشهادة', pinPlaceholder:'رمز العرض', cancel:'إلغاء',
+
+
+
+    certHeading:'شهادة إنجاز', certSub:'مختبر درس الروبوتات', certIntro:'تُمنح هذه الشهادة بكل فخر إلى', certTeacher:'مصمم التجربة التعليمية', certAuthor:'تصميم وتطوير عمرو المكردي', certPrint:'🖨 طباعة الشهادة', cancel:'إلغاء',
     speakNoSupport:'النطق غير متاح في هذا المتصفح.',
     labTitle:'🧪 مختبر تجارب المستشعرات', labIntro:'اختر مستشعرًا وغيّر ما يكتشفه، ثم شغّل التجربة. لاحظ كيف تغيّر قراءة المستشعر قرار الروبوت.',
     labTouch:'مستشعر اللمس', labDistance:'مستشعر المسافة', labLight:'مستشعر الضوء', labBlocked:'عائق يلامس المستشعر', labClear:'لا يوجد تلامس',
@@ -834,8 +796,7 @@ const I18N = {
     noHardware:'يحتاج الروبوت إلى متحكم ومشغّل للحركة قبل تشغيل المهمة.',
     certLocked:'أكمل المهام الاثنتي عشرة لفتح شهادة الإكمال.',
     certPartial:'تقدمك حتى الآن: {done}/12 مهمة. هذه معاينة للتقدم وليست شهادة إكمال.',
-    certComplete:'أكملت المهام الاثنتي عشرة. توثق هذه الشهادة إكمال تجربة أكاديمية الروبوتات التعليمية.',
-    teacherLocalNote:'عرض محلي تجريبي فقط · البيانات محفوظة في هذا المتصفح · لا توجد قائمة صفية أو مزامنة سحابية.',
+    certComplete:'أكملت المهام الاثنتي عشرة. توثق هذه الشهادة إكمال تجربة مختبر درس الروبوتات التعليمية.',
     sensorLightName:'الضوء', sensorDistanceName:'المسافة', sensorTouchName:'اللمس', sensorOn:'مفعّل', sensorOff:'غير مفعّل', conditionTrue:'صحيح', conditionFalse:'خطأ', cellUnit:'خانة', cellsUnit:'خانات',
     blockChildForward:'تقدّم', blockChildTurnL:'استدر يسارًا', blockChildTurnR:'استدر يمينًا', blockChildBeep:'أصدر صفيرًا',
     badgeFirstSteps:'الخطوات الأولى', badgeSensor:'مستكشف المستشعرات', badgeLoop:'سيد الحلقات', badgeDebug:'المصحح', badgeWorld:'بطل العالم', badgePerfect:'خبير النجوم الثلاث',
@@ -923,7 +884,7 @@ const state = {
   nickname:'', avatar:'blue', xp:0, levels:{}, hintsUsed:0, hintUseByLevel:{}, badges:{},
   hardware:{sensor:'touch', controller:'basic', actuator:'wheels'},
   currentLevel:null, program:[], trace:[], traceIdx:0, robot:{r:0,c:0,d:1},
-  running:false, predictDone:false, teacherUnlocked:false,
+  running:false, predictDone:false,
   sandboxProgram:[], sandboxRobot:null, sandboxRunning:false, sandboxTrace:[], sandboxTraceIdx:0
 };
 
@@ -1153,10 +1114,29 @@ function positionRobot(robotEl, gridEl, r, c, d, expr){
   rot.innerHTML = gridRobotSVG(expr || 'idle', ROBOT_COLORS[state.avatar] || '#3b82f6', Math.min(cs-4, 46));
 }
 
+let runTimer = null, winTimer = null, sandboxTimer = null;
+function resetRun(){
+  clearTimeout(runTimer); clearTimeout(winTimer);
+  state.running = false; state.trace = []; state.traceIdx = 0;
+  $('runBtn').disabled = false; $('stepBtn').disabled = false;
+  const l = state.currentLevel;
+  if(!l) return;
+  state.robot = {r:l.start.r, c:l.start.c, d:l.start.d};
+  const rf = $('robotFloat');
+  if(rf) delete rf._angle;
+  positionRobot(rf, $('playGrid'), state.robot.r, state.robot.c, state.robot.d, 'idle');
+  $('worldStatus').textContent = ''; $('worldStatus').className = 'world-status';
+}
+function resetSandboxRun(){
+  clearTimeout(sandboxTimer);
+  state.sandboxRunning = false; state.sandboxTrace = []; state.sandboxTraceIdx = 0;
+}
+
 function goTo(screenId){
+  clearTimeout(runTimer); clearTimeout(winTimer); clearTimeout(sandboxTimer);
   $$('.screen').forEach(s => s.classList.remove('active'));
   const el = $(screenId);
-  if(el) el.classList.add('active');
+  if(el){ el.classList.add('active'); el.scrollTop = 0; }
   stopSpeech();
   state.running = false;
   state.sandboxRunning = false;
@@ -1168,7 +1148,6 @@ function goTo(screenId){
   if(screenId === 'theory') renderTheory();
   if(screenId === 'sandbox') initSandbox();
   if(screenId === 'play' && state.currentLevel) renderPlay();
-  if(screenId === 'teacher') renderTeacher();
   const main = document.querySelector('main');
   if(main) main.scrollTop = 0;
 }
@@ -1283,15 +1262,6 @@ function refreshStaticText(){
   $('setXP').textContent = T('xpLabel');
   $('setBadgesLabel').textContent = T('badgesLabel');
   $('resetProgressBtn').textContent = T('resetProgress');
-  $('teacherTitle').textContent = T('teacherTitle');
-  $('pinTitle').textContent = T('pinTitle');
-  $('pinHint').textContent = T('pinHint');
-  const teacherNote=$('teacherLocalNote'); if(teacherNote) teacherNote.textContent=T('teacherLocalNote');
-  $('pinSubmit').textContent = T('unlock');
-  const pinInput=$('pinInput'); if(pinInput) pinInput.placeholder=T('pinPlaceholder');
-  const teacherCancel=$('teacherCancel'); if(teacherCancel) teacherCancel.textContent=T('cancel');
-  const mastery=$('masteryTitle'); if(mastery) mastery.textContent=T('masteryTitle');
-  const detailed=$('detailedTitle'); if(detailed) detailed.textContent=T('detailedTitle');
   const certHeading=$('certHeading'); if(certHeading) certHeading.textContent=T('certHeading');
   const certSub=$('certSub'); if(certSub) certSub.textContent=T('certSub');
   const certIntro=$('certIntro'); if(certIntro) certIntro.textContent=T('certIntro');
@@ -1299,6 +1269,7 @@ function refreshStaticText(){
   const certAuthor=$('certAuthor'); if(certAuthor) certAuthor.textContent=T('certAuthor');
   const certPrint=$('printCert'); if(certPrint) certPrint.textContent=T('certPrint');
   const cF = $('creditFooter'); if(cF) cF.innerHTML = T('credit');
+  $$('[data-tk]').forEach(el => el.textContent = T(el.dataset.tk));
   updateListenBtn();
 }
 
@@ -1774,8 +1745,8 @@ function renderPlay(){
   const hardwareNotice = $('hardwareNotice');
   if(hardwareNotice){
     if(l.requiredSensor && builderState.sensor !== l.requiredSensor){
-      const sensorName = T(l.requiredSensor === 'light' ? 'sensorLightName' : 'sensorDistanceName');
-      const currentName = T(builderState.sensor === 'light' ? 'sensorLightName' : builderState.sensor === 'distance' ? 'sensorDistanceName' : 'sensorTouchName');
+      const sensorName = T({light:'sensorLightName', distance:'sensorDistanceName', touch:'sensorTouchName'}[l.requiredSensor]);
+      const currentName = T(builderState.sensor === 'light' ? 'sensorLightName' : builderState.sensor === 'distance' ? 'sensorDistanceName' : builderState.sensor === 'touch' ? 'sensorTouchName' : 'noSensorName');
       hardwareNotice.hidden = false;
       hardwareNotice.classList.add('warning');
       hardwareNotice.innerHTML = `${T('sensorNotice').replace('{sensor}', sensorName).replace('{current}', currentName)} <button class="btn btn-ghost btn-sm" data-go="builder" style="margin-inline-start:8px">${T('builderTitle')}</button>`;
@@ -1788,7 +1759,7 @@ function renderPlay(){
   document.querySelectorAll('#palette [data-add]').forEach(b => {
     b.onclick = ()=>{
       SFX.click();
-      state.program.push(newBlock(b.getAttribute('data-add')));
+      resetRun(); state.program.push(newBlock(b.getAttribute('data-add')));
       renderProgram();
     };
     b.ondragstart = (e)=>{
@@ -1803,7 +1774,7 @@ function renderPlay(){
     e.preventDefault();
     pbox.classList.remove('drag-over');
     const t = e.dataTransfer.getData('text/plain');
-    if(t && BLOCK_DEFS[t]){ state.program.push(newBlock(t)); renderProgram(); SFX.click(); }
+    if(t && BLOCK_DEFS[t]){ resetRun(); state.program.push(newBlock(t)); renderProgram(); SFX.click(); }
   };
 
   buildGrid($('playGrid'), l);
@@ -1817,6 +1788,7 @@ function renderPlay(){
   $('runBtn').onclick = runProgram;
   $('stepBtn').onclick = stepProgram;
   $('clearBtn').onclick = ()=>{
+    resetRun();
     state.program = [];
     state.trace = [];
     state.traceIdx = 0;
@@ -1871,21 +1843,22 @@ function programBlockMarkup(step, idx, scope){
 function wireProgramControls(box, scope){
   const program = scope === 'sandbox' ? state.sandboxProgram : state.program;
   const render = scope === 'sandbox' ? renderSandboxProgram : renderProgram;
+  const stopRun = scope === 'sandbox' ? resetSandboxRun : resetRun;
   box.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{
-    program.splice(parseInt(b.dataset.remove,10),1); state.trace=[]; state.traceIdx=0; render(); SFX.click();
+    stopRun(); program.splice(parseInt(b.dataset.remove,10),1); state.trace=[]; state.traceIdx=0; render(); SFX.click();
   });
   box.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{
     const i = parseInt(b.dataset.index,10), target = i + (b.dataset.move === 'up' ? -1 : 1);
     if(target < 0 || target >= program.length) return;
-    [program[i],program[target]] = [program[target],program[i]];
+    stopRun(); [program[i],program[target]] = [program[target],program[i]];
     state.trace=[]; state.traceIdx=0; render(); SFX.click();
   });
   box.querySelectorAll('[data-child]').forEach(sel=>sel.onchange=()=>{
-    const i=parseInt(sel.dataset.child,10); if(program[i] && program[i].child) program[i].child.type=sel.value;
+    const i=parseInt(sel.dataset.child,10); stopRun(); if(program[i] && program[i].child) program[i].child.type=sel.value;
     state.trace=[]; state.traceIdx=0; render();
   });
   box.querySelectorAll('[data-count]').forEach(sel=>sel.onchange=()=>{
-    const i=parseInt(sel.dataset.count,10); if(program[i] && program[i].type==='repeat') program[i].count=parseInt(sel.value,10);
+    const i=parseInt(sel.dataset.count,10); stopRun(); if(program[i] && program[i].type==='repeat') program[i].count=parseInt(sel.value,10);
     state.trace=[]; state.traceIdx=0; render();
   });
 }
@@ -1925,6 +1898,7 @@ function showPrediction(){
     opts.push(c);
     if(opts.length === 3) break;
   }
+  for(let i=opts.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [opts[i],opts[j]]=[opts[j],opts[i]]; }
   const modal = document.createElement('div');
   modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:500;padding:20px';
   modal.innerHTML = `<div style="background:var(--surface);border-radius:20px;padding:24px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)">
@@ -1970,7 +1944,8 @@ function executeAndAnimate(){
   const rf = $('robotFloat');
   if(rf) delete rf._angle;
   positionRobot(rf, $('playGrid'), state.robot.r, state.robot.c, state.robot.d, 'thinking');
-  setTimeout(animateTrace, 300);
+  clearTimeout(runTimer); clearTimeout(winTimer);
+  runTimer = setTimeout(animateTrace, 300);
 }
 
 function showSensorFeedback(step, targetId){
@@ -2018,7 +1993,7 @@ function animateTrace(){
     SFX.move();
   }
   state.traceIdx++;
-  setTimeout(animateTrace, 420);
+  runTimer = setTimeout(animateTrace, 420);
 }
 
 function stepProgram(){
@@ -2090,7 +2065,7 @@ function checkLevelComplete(l){
     $('worldStatus').className = 'world-status ok';
     $('playStars').innerHTML = '★'.repeat(state.levels[l.id].stars) + `<span class="off">${'★'.repeat(3-state.levels[l.id].stars)}</span>`;
     SFX.win();
-    setTimeout(()=>{ goTo('worlds'); }, 1800);
+    winTimer = setTimeout(()=>{ goTo('worlds'); }, 1800);
   } else {
     $('worldStatus').textContent = '🤔 ' + T('wrong');
     $('worldStatus').className = 'world-status bad';
@@ -2137,7 +2112,7 @@ function initSandbox(){
     pal.querySelectorAll('[data-sadd]').forEach(b => {
       b.onclick = ()=>{
         SFX.click();
-        state.sandboxProgram.push(newBlock(b.getAttribute('data-sadd')));
+        resetSandboxRun(); state.sandboxProgram.push(newBlock(b.getAttribute('data-sadd')));
         renderSandboxProgram();
       };
     });
@@ -2149,6 +2124,7 @@ function initSandbox(){
   if(runBtn) runBtn.onclick = sandboxRun;
   const clearBtn = $('sandboxClear');
   if(clearBtn) clearBtn.onclick = ()=>{
+    resetSandboxRun();
     state.sandboxProgram = [];
     state.sandboxRobot = {r: SANDBOX_LEVEL.start.r, c: SANDBOX_LEVEL.start.c, d: SANDBOX_LEVEL.start.d};
     state.sandboxTrace = [];
@@ -2193,7 +2169,8 @@ function sandboxRun(){
   const srf = $('sandboxRobot');
   if(srf) delete srf._angle;
   positionRobot(srf, $('sandboxGrid'), state.sandboxRobot.r, state.sandboxRobot.c, state.sandboxRobot.d, 'thinking');
-  setTimeout(sandboxAnimate, 300);
+  clearTimeout(sandboxTimer);
+  sandboxTimer = setTimeout(sandboxAnimate, 300);
 }
 
 function sandboxAnimate(){
@@ -2244,16 +2221,16 @@ function sandboxAnimate(){
   }
 
   state.sandboxTraceIdx++;
-  setTimeout(sandboxAnimate, 420);
+  sandboxTimer = setTimeout(sandboxAnimate, 420);
 }
 
 function renderSettings(){
   $('nicknameInput').value = state.nickname;
   $('xpVal').textContent = state.xp;
-  $('setXPsub').textContent = state.nickname ? state.nickname : 'Set a nickname above';
+  $('setXPsub').textContent = state.nickname ? state.nickname : T('nickHint');
   const colors = ['blue','green','orange','purple','pink'];
   $('avatarRow').innerHTML = colors.map(c =>
-    `<button class="avatar-opt ${state.avatar===c?'active':''}" data-av="${c}" style="background:${ROBOT_COLORS[c]}">${c[0].toUpperCase()}</button>`
+    `<button class="avatar-opt ${state.avatar===c?'active':''}" data-av="${c}" style="background:${ROBOT_COLORS[c]}" aria-label="${c}" aria-pressed="${state.avatar===c}">${state.avatar===c?'✓':''}</button>`
   ).join('');
   $('avatarRow').querySelectorAll('[data-av]').forEach(b => {
     b.onclick = ()=>{ state.avatar = b.getAttribute('data-av'); save(); renderSettings(); updateMascot('idle'); SFX.click(); };
@@ -2283,10 +2260,9 @@ function renderSettings(){
       save(); renderSettings(); SFX.click();
     }
   };
-  $('nicknameInput').oninput = (e)=>{ state.nickname = e.target.value.slice(0,20); save(); };
+  $('nicknameInput').oninput = (e)=>{ state.nickname = e.target.value.slice(0,40); save(); };
 }
 
-const TEACHER_PIN = '4826';
 function printSection(mode){
   const className = 'print-' + mode;
   const cleanup = ()=>{ document.body.classList.remove(className); window.removeEventListener('afterprint', cleanup); };
@@ -2294,70 +2270,9 @@ function printSection(mode){
   document.body.classList.add(className);
   window.print();
 }
-function renderTeacher(){
-  if(!state.teacherUnlocked){
-    $('teacherLock').style.display = '';
-    $('teacherDash').style.display = 'none';
-    return;
-  }
-  $('teacherLock').style.display = 'none';
-  $('teacherDash').style.display = '';
-  const totalLevels = LEVELS.length;
-  const done = LEVELS.filter(l => state.levels[l.id] && state.levels[l.id].completed).length;
-  const stars = LEVELS.reduce((s,l) => s + ((state.levels[l.id] && state.levels[l.id].stars) || 0), 0);
-  $('teacherStats').innerHTML = `
-    <div class="stat-card"><div class="sc-val">${done}/${totalLevels}</div><div class="sc-label">${T('statLevels')}</div></div>
-    <div class="stat-card"><div class="sc-val">${stars}/${totalLevels*3}</div><div class="sc-label">${T('statStars')}</div></div>
-    <div class="stat-card"><div class="sc-val">${state.xp}</div><div class="sc-label">${T('statXP')}</div></div>
-    <div class="stat-card"><div class="sc-val">${state.hintsUsed}</div><div class="sc-label">${T('statHints')}</div></div>
-  `;
-  $('masteryMap').innerHTML = LEVELS.map(l => {
-    const st = state.levels[l.id];
-    const cls = st ? (st.completed ? 'done' : 'partial') : '';
-    return `<div class="mastery-cell ${cls}" title="L${l.id} ${TN(l.name)}">${l.id}</div>`;
-  }).join('');
-  $('reportTable').innerHTML = `<thead><tr><th>${T('reportLevel')}</th><th>${T('reportName')}</th><th>${T('reportStatus')}</th><th>${T('reportStars')}</th></tr></thead><tbody>` +
-    LEVELS.map(l => {
-      const st = state.levels[l.id] || {};
-      return `<tr><td>${l.id}</td><td>${TN(l.name)}</td><td>${st.completed?'✅ '+T('reportDone'):'— '+T('reportPending')}</td><td>${'★'.repeat(st.stars||0)}</td></tr>`;
-    }).join('') + `</tbody>`;
-  $('exportCsv').onclick = exportCsv;
-  $('printReport').onclick = ()=>printSection('report');
-}
-function exportCsv(){
-  const rows = [[T('reportLevel'),T('reportName'),T('reportStatus'),T('reportStars')]];
-  LEVELS.forEach(l => {
-    const st = state.levels[l.id] || {};
-    rows.push([l.id, TN(l.name), st.completed ? T('reportDone') : T('reportPending'), st.stars || 0]);
-  });
-  rows.push(['',T('reportTotalXP'), state.xp]);
-  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
-  try{
-    const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = 'robotics-report.csv';
-    document.body.appendChild(a); a.click();
-    setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 100);
-  }catch(e){}
-  SFX.click();
-}
-document.addEventListener('click', e => {
-  if(e.target.closest('#pinSubmit')){
-    const val = $('pinInput').value.trim();
-    if(val === TEACHER_PIN){
-      state.teacherUnlocked = true;
-      renderTeacher();
-      SFX.ok();
-    } else {
-      $('pinError').textContent = T('wrongPin');
-      SFX.fail();
-    }
-  }
-});
 
 function renderCert(){
-  $('certName').textContent = state.nickname || T('student');
+  $('certName').textContent = state.nickname.trim() || T('student');
   try{
     $('certDate').textContent = new Date().toLocaleDateString(state.lang === 'ar' ? 'ar-EG' : 'en-US', {year:'numeric', month:'long', day:'numeric'});
   }catch(e){ $('certDate').textContent = new Date().toDateString(); }
@@ -2410,12 +2325,14 @@ function init(){
 }
 init();
 
-let resizeTimer = null;
+let resizeTimer = null, lastWidth = window.innerWidth;
 window.addEventListener('resize', ()=>{
   clearTimeout(resizeTimer);
+  if(window.innerWidth === lastWidth) return;
+  lastWidth = window.innerWidth;
   resizeTimer = setTimeout(()=>{
-    if($('play').classList.contains('active') && state.currentLevel) renderPlay();
-    if($('sandbox').classList.contains('active')) initSandbox();
+    if($('play').classList.contains('active') && state.currentLevel){ resetRun(); renderPlay(); }
+    if($('sandbox').classList.contains('active')){ resetSandboxRun(); initSandbox(); }
   }, 250);
 });
 

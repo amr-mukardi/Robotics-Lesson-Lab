@@ -1,74 +1,75 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="Robotics-Lesson-Lab-Dark.svg">
-    <img src="Robotics-Lesson-Lab-Light.svg" alt="Robotics Lesson Lab cover" width="100%">
-  </picture>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cover-dark.png">
+  <img alt="Robotics Lesson Lab" src="assets/cover-light.png">
+</picture>
 
 # Robotics Lesson Lab
 
-A bilingual (Arabic / English) interactive lesson that turns an introductory robotics topic into a hands-on learning experience. Learners explore robot components, step through the **Sense → Think → Act** cycle, experiment with simulated sensors, answer quick concept checks, and then apply what they learned through visual programming challenges and a free-play activity.
+A bilingual (English / Arabic) interactive lesson about how robots sense, think and act. Learners read a short explanation, test sensors, then solve block-programming challenges.
 
-> **Scope:** this project is intentionally **one interactive lesson**, not a full learning platform. Robot movement and sensor readings are simulated in the browser.
+**[Live Demo](https://robotics-lesson-lab.vercel.app/)** · [Case Study](Case-Study.md) · [النسخة العربية](#العربية)
 
-**Live Demo:** [https://robotics-lesson-lab.vercel.app](https://robotics-lesson-lab.vercel.app)
+## Features
 
-**Case study:** [English](Case-Study.en.md) ([PDF](Robotics-Lesson-Lab-Case-Study.en.pdf)) · [العربية](Case-Study.ar.md) ([PDF](Robotics-Lesson-Lab-Case-Study.ar.pdf))
+- 12 coding challenges across 3 worlds: first steps, sensor experiments, loops and debugging
+- Touch, distance and light sensor experiments
+- Robot Builder: choose sensors, controller and actuators
+- Block programming with a free experiment sandbox
+- Quick quiz, key terms, badges and a certificate with the student’s name
+- English and Arabic with RTL layout, light and dark themes, sound and read-aloud
 
----
+## Screenshots
 
-## Highlights
+| English | العربية |
+|---|---|
+| ![Home, English](assets/screenshots/home-en.png) | ![Home, Arabic](assets/screenshots/home-ar.png) |
 
-- **Concept → experiment → practice → creation:** a short learning journey rather than a list of definitions.
-- **Sense–Think–Act walkthrough:** a visual, step-by-step explanation of how a robot works.
-- **Sensor lab:** choose a touch, distance or light sensor, change the input, and see the reading, the condition the program evaluates, and the robot's resulting action.
-- **Formative check:** three short questions with immediate feedback and a brief explanation.
-- **12 coding challenges:** block-based programming that gradually introduces movement, turns, sensor conditions, loops and debugging.
-- **Free-play space:** build and test your own block sequence.
-- **Bilingual:** Arabic (RTL) and English (LTR) layouts.
-- **Light and dark themes**, optional sound effects, and read-aloud support where the browser provides it.
+| Mission | Free experiment | Robot Builder |
+|---|---|---|
+| ![Mission](assets/screenshots/mission.png) | ![Sandbox](assets/screenshots/sandbox.png) | ![Robot Builder](assets/screenshots/robot-builder.png) |
 
-## Getting started
+## Run locally
 
-No installation or build step is needed.
+No build step and no dependencies. Open `index.html` in a browser, or serve the folder:
 
-1. Download or clone this repository.
-2. Open `Robotics-Lesson-Lab.html` in a modern web browser, or try the [Live Demo](https://robotics-lesson-lab.vercel.app).
+```bash
+python -m http.server 8000
+```
 
-The lesson is a single, self-contained HTML file and works offline.
+Then visit `http://localhost:8000`.
 
-## Technologies
+## Tech
 
-| Area | Technology |
-| --- | --- |
-| Structure & styling | HTML5, CSS3 |
-| Logic & simulation | Vanilla JavaScript (no framework) |
-| Graphics | Inline SVG |
-| Sound effects | Web Audio API |
-| Read-aloud | Web Speech API (when supported by the browser) |
-| Progress | LocalStorage (per browser) |
+HTML, CSS and vanilla JavaScript in a single file. Progress is saved in the browser with `localStorage`. Sound uses the Web Audio API and read-aloud uses the Web Speech API, so available voices depend on the device.
 
 ## Project structure
 
-```text
-Robotics-Lesson-Lab/
-├── Robotics-Lesson-Lab.html        # The complete lesson (HTML, CSS, JS, SVG)
-├── Robotics-Lesson-Lab-Dark.svg    # Cover image (dark)
-├── Robotics-Lesson-Lab-Light.svg   # Cover image (light)
-├── README.md                       # This file
-├── Case-Study.en.md                # Case study (English)
-├── Case-Study.ar.md                # Case study (Arabic)
-├── Robotics-Lesson-Lab-Case-Study.en.pdf   # Case study PDF (English)
-└── Robotics-Lesson-Lab-Case-Study.ar.pdf   # Case study PDF (Arabic)
+```
+├── index.html
+├── assets/
+│   ├── cover-light.png
+│   ├── cover-dark.png
+│   └── screenshots/
+├── Case-Study.md
+├── LICENSE
+└── README.md
 ```
 
-## Limitations
+## العربية
 
-- Robot movement and sensor readings are **simulated**; there is no connection to physical robotics hardware.
-- No teacher accounts, class rosters or cloud synchronisation.
-- Progress is stored locally in the current browser through LocalStorage.
-- Read-aloud depends on the browser's Web Speech API support and available voices.
+**مختبر درس الروبوتات** تجربة تعليمية تفاعلية باللغتين العربية والإنجليزية، يتعلّم فيها الطالب كيف تستشعر الروبوتات وتفكّر وتتصرّف.
 
-## Credits
+- ١٢ تحديًا برمجيًا موزعة على ٣ عوالم
+- تجارب مستشعرات اللمس والمسافة والضوء
+- بناء الروبوت وتجربة حرة بالبرمجة بالكتل
+- أسئلة سريعة وشارات وشهادة إنجاز
+
+**[رابط المعاينة الحية](https://robotics-lesson-lab.vercel.app/)**
+
+## Author
 
 Designed and developed by **AMR AL-MUKARDI**.
+
+## License
+
+[MIT](LICENSE)
